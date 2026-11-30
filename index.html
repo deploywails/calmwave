@@ -677,7 +677,7 @@
     .status-pip.local { background: var(--primary); }
     .status-pip.error { background: #dc9a50; }
 
-    .top-actions { display: flex; gap: 7px; }
+    .top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 
     .icon-button {
       display: grid;
@@ -1905,7 +1905,7 @@
       .assistant-state h1 { font-size: 12px; }
       .connection-status { display: none; }
       .top-actions { flex: 0 0 auto; gap: 3px; }
-      #peerCallButton, #supportGroupsButton, #findTherapistButton { display: none; }
+      #peerCallButton, #supportGroupsButton, #findTherapistButton, #ksusaButton { display: none; }
       .mobile-connections { display: block; }
       .icon-button { width: 33px; height: 33px; border-radius: 10px; }
       .find-therapist-button { width: 33px; min-height: 33px; padding: 0; justify-content: center; border-radius: 10px; }
@@ -2085,6 +2085,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M17 8v6M14 11h6"/></svg>
             Find a therapist
           </button>
+          <button class="tool-button" type="button" data-open-ksusa aria-haspopup="dialog" aria-controls="ksusaDialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 15 6-6m-2-2 2-2a4.2 4.2 0 0 1 6 6l-3 3a4.2 4.2 0 0 1-6 0m-1 3-2 2a4.2 4.2 0 0 1-6-6l3-3a4.2 4.2 0 0 1 6 0" stroke-linecap="round"/></svg>
+            Connect with KSUSA
+          </button>
         </nav>
       </div>
 
@@ -2147,7 +2151,6 @@
           <summary>Crisis hotlines</summary>
           <div class="resource-content">
             <a href="tel:1199">Kenya: 1199</a>
-            <a href="tel:+254725451006">YONISERED: +254 725 451 006</a>
             <a href="tel:+254768053032">Mindful Hands CBO: +254 768 053 032</a>
             <a href="tel:116123">UK &amp; ROI Samaritans: 116 123</a>
           </div>
@@ -2186,6 +2189,10 @@
           <button class="find-therapist-button" id="findTherapistButton" type="button" aria-label="Find a therapist" title="Find Therapist">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M17 8v6M14 11h6" stroke-linecap="round"/></svg>
             <span>Find Therapist</span>
+          </button>
+          <button class="find-therapist-button" id="ksusaButton" type="button" data-open-ksusa aria-haspopup="dialog" aria-controls="ksusaDialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 15 6-6m-2-2 2-2a4.2 4.2 0 0 1 6 6l-3 3a4.2 4.2 0 0 1-6 0m-1 3-2 2a4.2 4.2 0 0 1-6-6l3-3a4.2 4.2 0 0 1 6 0" stroke-linecap="round"/></svg>
+            <span>Connect with KSUSA</span>
           </button>
           <button class="icon-button" id="themeButton" type="button" aria-label="Switch to dark mode" title="Toggle theme">
             <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke-linejoin="round"/></svg>
@@ -2498,7 +2505,7 @@
 
   <dialog class="directory-dialog" id="therapistDialog" aria-labelledby="therapistDirectoryTitle">
     <div class="modal-head">
-      <h2 id="therapistDirectoryTitle">Therapist Directory<span>Explore verified professionals and available sessions</span></h2>
+      <h2 id="therapistDirectoryTitle">Therapist Directory<span>Meet the therapists and check booking availability</span></h2>
       <button class="icon-button" id="therapistClose" type="button" aria-label="Close therapist directory">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
       </button>
@@ -2529,6 +2536,19 @@
       </button>
     </div>
     <div class="modal-body profile-content" id="therapistProfileContent"></div>
+  </dialog>
+
+  <dialog id="ksusaDialog" aria-labelledby="ksusaTitle" aria-describedby="ksusaContactNote">
+    <div class="modal-head">
+      <h2 id="ksusaTitle">Connect with KSUSA</h2>
+      <button class="icon-button" id="ksusaClose" type="button" aria-label="Close KSUSA panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="ksusaContactNote">Reach KSUSA directly by phone.</p>
+      <a class="card-button" href="tel:+254721635978">Call KSUSA: +254 721 635 978</a>
+    </div>
   </dialog>
 
   <dialog class="directory-dialog" id="supportGroupsDialog" aria-labelledby="supportGroupsTitle">
@@ -2581,7 +2601,7 @@
     // Fields: id, name, type, location, schedule, format, description, image, joinUrl.
     const supportGroups = [];
 
-    // Pending directory entry. It is replaced automatically after the invited account is verified and claimed.
+    // Published Supabase profiles take precedence over these local directory entries.
     const therapists = [
       {
         id: 'eugene-gwaya-pending',
@@ -2598,6 +2618,15 @@
         availability: 'Verified · syncing availability',
         verified: true,
         whatsapp: ''
+      },
+      {
+        id: 'ifrah-moge-aden',
+        name: 'Ifrah Moge Aden',
+        specialty: 'Therapist',
+        categories: [],
+        languages: [],
+        image: './photo_5794343918546654169_x.jpg',
+        availability: 'Booking not yet available'
       }
     ];
 
@@ -2619,6 +2648,7 @@
     const therapistProfileDialog = document.getElementById('therapistProfileDialog');
     const therapistProfileContent = document.getElementById('therapistProfileContent');
     const supportGroupsDialog = document.getElementById('supportGroupsDialog');
+    const ksusaDialog = document.getElementById('ksusaDialog');
     const supportGroupGrid = document.getElementById('supportGroupGrid');
     const peerCallDialog = document.getElementById('peerCallDialog');
     const callLobby = document.getElementById('callLobby');
@@ -2942,7 +2972,6 @@
       return `
         <div class="hotline-grid">
           <a class="hotline" href="tel:1199"><span>Kenya · 24/7 support</span><strong>Call 1199</strong></a>
-          <a class="hotline" href="tel:+254725451006"><span>YONISERED</span><strong>+254 725 451 006</strong></a>
           <a class="hotline" href="tel:+254768053032"><span>Mindful Hands CBO</span><strong>+254 768 053 032</strong></a>
           <a class="hotline" href="tel:116123"><span>UK &amp; ROI · Samaritans</span><strong>Call 116 123</strong></a>
         </div>
@@ -2990,7 +3019,7 @@
                 <span><strong>Nearby psychologist</strong><span>View available Tuliva therapists</span></span>
               </button>
             </div>
-            <p class="professional-note">Only professionals activated in the Tuliva therapist directory are shown.</p>
+            <p class="professional-note">The directory shows which therapists are accepting bookings.</p>
           </div>
           <div class="support-panel" role="tabpanel" data-panel="support-lines" hidden>
             ${hotlineMarkup(false)}
@@ -3039,8 +3068,8 @@
             ${therapist.location ? `<span>${escapeHTML(therapist.location)}</span>` : ''}
             ${therapist.phone ? `<a href="tel:${escapeHTML(therapist.phone.replace(/[^\d+]/g, ''))}">${escapeHTML(therapist.phone)}</a>` : ''}
           </div>
-          <p class="therapist-bio">${escapeHTML(therapist.bio)}</p>
-          <div class="therapist-languages">Languages: ${escapeHTML(therapist.languages.join(', '))}</div>
+          ${therapist.bio ? `<p class="therapist-bio">${escapeHTML(therapist.bio)}</p>` : ''}
+          ${therapist.languages.length ? `<div class="therapist-languages">Languages: ${escapeHTML(therapist.languages.join(', '))}</div>` : ''}
           <div class="therapist-card-actions">
             ${bookAction}
             <button class="card-button secondary" type="button" data-action="view-therapist" data-therapist-id="${escapeHTML(therapist.id)}">View Profile</button>
@@ -3081,9 +3110,9 @@
         <div class="profile-detail-grid">
           <div class="profile-detail"><span>Profile</span><strong>${therapist.backend || therapist.verified ? 'Verified professional' : 'Professional profile'}</strong></div>
           <div class="profile-detail"><span>Location</span><strong>${escapeHTML(therapist.location || 'Not listed')}</strong></div>
-          <div class="profile-detail"><span>Languages</span><strong>${escapeHTML(therapist.languages.join(', '))}</strong></div>
+          <div class="profile-detail"><span>Languages</span><strong>${escapeHTML(therapist.languages.join(', ') || 'Not listed')}</strong></div>
         </div>
-        <p class="profile-bio">${escapeHTML(therapist.bio)}</p>
+        ${therapist.bio ? `<p class="profile-bio">${escapeHTML(therapist.bio)}</p>` : ''}
         <div class="card-actions">
           ${therapist.backend && therapist.acceptingPatients ? `<button class="card-button" type="button" data-action="book-professional" data-professional-id="${escapeHTML(therapist.id)}">View appointment times</button>` : '<button class="card-button secondary" type="button" disabled>Booking unavailable</button>'}
           ${therapist.phone ? `<a class="card-button secondary" href="tel:${escapeHTML(therapist.phone.replace(/[^\d+]/g, ''))}">Call professional</a>` : ''}
@@ -3104,7 +3133,7 @@
       card.innerHTML = `
         <div class="card-head">
           <div class="card-head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M17 8v6M14 11h6" stroke-linecap="round"/></svg></div>
-          <div><strong>Therapists you can explore</strong><span>Verified Tuliva professionals</span></div>
+          <div><strong>Therapists you can explore</strong><span>Profiles and booking availability</span></div>
         </div>
         <div class="card-body">
           <p class="crisis-copy">Here are a few profiles whose listed specialties may be relevant. You remain in control of whom you contact.</p>
@@ -3113,7 +3142,7 @@
               <div class="chat-therapist">
                 ${therapist.image ? `<img src="${escapeHTML(therapist.image)}" alt="Profile portrait for ${escapeHTML(therapist.name)}" loading="lazy">` : `<div class="provider-avatar">${escapeHTML(groupInitials(therapist.name))}</div>`}
                 <div><strong>${escapeHTML(therapist.name)}</strong><span>${escapeHTML(therapist.specialty)}${therapist.rating ? ` · ★ ${escapeHTML(therapist.rating)}` : ''}</span></div>
-                ${therapist.backend ? `<button class="card-button" type="button" data-action="book-professional" data-professional-id="${escapeHTML(therapist.id)}">Book Session</button>` : '<button class="card-button secondary" type="button" disabled>Loading availability</button>'}
+                ${therapist.backend && therapist.acceptingPatients ? `<button class="card-button" type="button" data-action="book-professional" data-professional-id="${escapeHTML(therapist.id)}">Book Session</button>` : `<button class="card-button secondary" type="button" data-action="view-therapist" data-therapist-id="${escapeHTML(therapist.id)}">View profile</button>`}
               </div>`).join('')}
           </div>
           <div class="card-actions"><button class="card-button secondary" type="button" data-action="open-therapist-directory">View full directory</button></div>
@@ -3526,7 +3555,7 @@
       backendProfessionals = (data || []).map(item => ({
         id: item.id,
         name: item.display_name,
-        image: item.avatar_url || '',
+        image: item.avatar_url || therapists.find(local => local.name.toLowerCase() === item.display_name.toLowerCase())?.image || '',
         specialty: item.title,
         categories: item.specialties || [],
         experience: '',
@@ -3545,7 +3574,7 @@
 
     function getDirectoryTherapists() {
       const activatedNames = new Set(backendProfessionals.map(item => item.name.toLowerCase()));
-      const pending = therapists.filter(item => !activatedNames.has(item.name.toLowerCase())).map(item => ({ ...item, verified: true }));
+      const pending = therapists.filter(item => !activatedNames.has(item.name.toLowerCase()));
       return [...backendProfessionals, ...pending];
     }
 
@@ -4157,14 +4186,10 @@
 
     function renderCallTherapists() {
       const container = document.getElementById('callTherapistList');
-      if (!backendProfessionals.length) {
-        container.innerHTML = '<div class="booking-empty">No verified therapists have published booking profiles yet.</div>';
-        return;
-      }
-      container.innerHTML = backendProfessionals.map(item => `
+      container.innerHTML = getDirectoryTherapists().map(item => `
         <div class="call-therapist-item">
           <div><strong>${escapeHTML(item.name)}</strong><span>${escapeHTML(item.specialty)}${item.phone ? ` · ${escapeHTML(item.phone)}` : ''}</span></div>
-          <button class="card-button" type="button" data-call-professional="${escapeHTML(item.id)}">Times</button>
+          ${item.backend && item.acceptingPatients ? `<button class="card-button" type="button" data-call-professional="${escapeHTML(item.id)}">Times</button>` : '<span>Booking unavailable</span>'}
         </div>`).join('');
     }
 
@@ -4769,10 +4794,12 @@
       if (leaving === 'professional-booking' && professionalBookingDialog.open) professionalBookingDialog.close();
       if (leaving === 'professional-dashboard' && professionalDashboardDialog.open) professionalDashboardDialog.close();
       if (leaving === 'support-groups' && supportGroupsDialog.open) supportGroupsDialog.close();
+      if (leaving === 'ksusa' && ksusaDialog.open) ksusaDialog.close();
       if (leaving === 'privacy-policy' && document.getElementById('privacyPolicyDialog').open) document.getElementById('privacyPolicyDialog').close();
       if (leaving === 'calls' && peerCallDialog.open) closePeerCallCenter();
-      if (leaving === 'chat') showTulivaWelcome();
       activeHistoryView = event.state?.tulivaView || 'welcome';
+      if (leaving === 'chat' && activeHistoryView === 'welcome') showTulivaWelcome();
+      if (activeHistoryView === 'ksusa' && !ksusaDialog.open) ksusaDialog.showModal();
       historyNavigationInProgress = false;
     });
 
@@ -4790,6 +4817,7 @@
         if (professionalBookingDialog.open) professionalBookingDialog.close();
         if (professionalDashboardDialog.open) professionalDashboardDialog.close();
         if (supportGroupsDialog.open) supportGroupsDialog.close();
+        if (ksusaDialog.open) ksusaDialog.close();
         if (peerCallDialog.open) closePeerCallCenter();
       }
       pushTulivaView('chat');
@@ -4815,6 +4843,7 @@
       if (professionalBookingDialog.open) professionalBookingDialog.close();
       if (professionalDashboardDialog.open) professionalDashboardDialog.close();
       if (supportGroupsDialog.open) supportGroupsDialog.close();
+      if (ksusaDialog.open) ksusaDialog.close();
       if (peerCallDialog.open) closePeerCallCenter();
       historyNavigationInProgress = false;
       entryScreen.classList.remove('leaving');
@@ -5390,7 +5419,7 @@
           role: 'assistant',
           type: 'therapists',
           text: 'Therapist recommendations',
-          therapistIds: therapists.slice(0, 3).map(therapist => therapist.id)
+          therapistIds: getDirectoryTherapists().slice(0, 3).map(therapist => therapist.id)
         });
       }
       closePanel();
@@ -5755,7 +5784,7 @@
       if (button.dataset.tool) addTool(button.dataset.tool, true);
     });
 
-    document.querySelector('.tool-nav').addEventListener('click', event => {
+    sidePanel.addEventListener('click', event => {
       const button = event.target.closest('[data-tool]');
       if (button) addTool(button.dataset.tool, true);
     });
@@ -5966,6 +5995,17 @@
       openSupportGroups();
     });
     document.getElementById('supportGroupsClose').addEventListener('click', () => closeTulivaView('support-groups', () => supportGroupsDialog.close()));
+    document.querySelectorAll('[data-open-ksusa]').forEach(button => {
+      button.addEventListener('click', () => {
+        if (sidePanel.classList.contains('open')) {
+          closePanel();
+          document.getElementById('panelOpen').focus();
+        }
+        pushTulivaView('ksusa');
+        if (!ksusaDialog.open) ksusaDialog.showModal();
+      });
+    });
+    document.getElementById('ksusaClose').addEventListener('click', () => closeTulivaView('ksusa', () => ksusaDialog.close()));
     document.getElementById('findTherapistButton').addEventListener('click', () => openTherapistDirectory());
     document.getElementById('mobileFindTherapistButton').addEventListener('click', () => {
       closePanel();
@@ -5975,12 +6015,14 @@
     document.getElementById('therapistProfileClose').addEventListener('click', () => closeTulivaView('therapist-profile', () => therapistProfileDialog.close()));
 
     therapistDialog.addEventListener('click', event => {
+      if (event.target !== therapistDialog) return;
       const rect = therapistDialog.getBoundingClientRect();
       const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
       if (outside) closeTulivaView('therapists', () => therapistDialog.close());
     });
 
     therapistProfileDialog.addEventListener('click', event => {
+      if (event.target !== therapistProfileDialog) return;
       const rect = therapistProfileDialog.getBoundingClientRect();
       const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
       if (outside) closeTulivaView('therapist-profile', () => therapistProfileDialog.close());
@@ -6003,14 +6045,17 @@
       });
     });
 
-    supportGroupsDialog.addEventListener('click', event => {
-      const rect = supportGroupsDialog.getBoundingClientRect();
-      const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-      if (outside) closeTulivaView('support-groups', () => supportGroupsDialog.close());
-    });
-    supportGroupsDialog.addEventListener('cancel', event => {
-      event.preventDefault();
-      closeTulivaView('support-groups', () => supportGroupsDialog.close());
+    [[supportGroupsDialog, 'support-groups'], [ksusaDialog, 'ksusa']].forEach(([dialog, view]) => {
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+        if (outside) closeTulivaView(view, () => dialog.close());
+      });
+      dialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        closeTulivaView(view, () => dialog.close());
+      });
     });
     therapistDialog.addEventListener('cancel', event => {
       event.preventDefault();
@@ -6041,6 +6086,7 @@
     renderConversation();
     renderMoodTracker();
     renderTherapistDirectory();
+    renderCallTherapists();
     populateGroupLocations();
     renderSupportGroups();
     setConnectionStatus('local', 'Free web AI + local fallback');
