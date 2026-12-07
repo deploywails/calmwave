@@ -1374,6 +1374,59 @@
     [data-theme="dark"] .privacy-section h3 { color: var(--primary); }
     .privacy-section p { margin: 0; color: var(--text-soft); font-size: 13px; line-height: 1.65; }
 
+    .screening-dialog {
+      width: min(760px, calc(100% - 24px));
+      max-height: min(820px, calc(100vh - 24px));
+      max-height: min(820px, calc(100dvh - 24px));
+      --dialog-tint: var(--purple-soft);
+    }
+
+    .screening-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    .screening-dialog [hidden] { display: none; }
+    .screening-dialog .modal-head { gap: 12px; }
+    .screening-dialog .icon-button { flex: 0 0 auto; }
+    .screening-body { min-height: 0; padding: clamp(14px, 3vw, 24px); overflow-y: auto; overscroll-behavior: contain; }
+    .screening-kicker { margin: 0 0 4px; color: var(--primary); font-size: 10px; font-weight: 850; letter-spacing: 0.11em; text-transform: uppercase; }
+    .screening-intro, .screening-privacy, .screening-source, .screening-panel p { color: var(--text-soft); font-size: 13px; line-height: 1.6; }
+    .screening-intro { margin: 0; }
+    .screening-privacy { margin: 8px 0 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--teal-soft); }
+    .screening-source { margin: 16px 0 0; font-size: 12px; }
+    .screening-source a { color: var(--primary); font-weight: 750; }
+
+    .screening-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-soft); }
+    .screening-tab { display: grid; gap: 2px; min-height: 48px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 9px; color: var(--primary-dark); background: var(--surface-solid); cursor: pointer; text-align: left; }
+    .screening-tab strong { font-size: 13px; }
+    .screening-tab span { font-size: 12px; }
+    .screening-tab[aria-selected="true"] { color: #fff; border-color: transparent; background: var(--action-fill); }
+
+    .screening-form { display: grid; gap: 13px; margin-top: 16px; }
+    .screening-form p { margin: 0; }
+    .screening-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--text-soft); font-size: 12px; }
+    .screening-progress progress { flex: 1 0 100px; height: 8px; accent-color: var(--teal); }
+    .screening-question { min-inline-size: 0; margin: 0; padding: 0 0 13px; border: 0; border-bottom: 1px solid var(--border); scroll-margin: 8px; }
+    .screening-question legend { width: 100%; padding: 0 0 8px; color: var(--text); font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .screening-question legend span { color: var(--primary); }
+    .screening-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .screening-option { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 9px; color: var(--text-soft); background: var(--surface-soft); cursor: pointer; font-size: 12px; line-height: 1.35; }
+    .screening-option:hover { border-color: var(--primary); }
+    .screening-option:has(input:checked) { color: var(--primary-dark); border-color: var(--primary); background: var(--purple-soft); }
+    .screening-option input { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; }
+    .screening-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .screening-actions .card-button, .screening-safety .card-button { min-height: 44px; }
+    .screening-form .screening-error { color: var(--danger); font-weight: 750; }
+    .screening-error:not(:empty) { margin-bottom: 8px; }
+
+    .screening-result { display: grid; gap: 12px; margin-top: 16px; padding: clamp(14px, 3vw, 20px); border: 1px solid var(--border); border-radius: 15px; background: var(--surface-soft); }
+    .screening-result p { margin: 0; }
+    .screening-result-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 11px; background: var(--teal-soft); }
+    .screening-result:has([data-screening-result-safety]:not([hidden])) .screening-result-summary { background: var(--surface-solid); }
+    .screening-result-summary h3 { margin: 3px 0 0; font-size: clamp(17px, 4vw, 22px); }
+    .screening-score { padding: 6px 12px; border-radius: 9px; color: #fff; background: var(--green-fill); font-size: 13px; }
+    .screening-score strong { font-size: 23px; }
+    .screening-safety { padding: 12px 14px; border: 1px solid var(--danger-border); border-radius: 11px; background: var(--danger-soft); }
+    .screening-safety strong { display: block; margin-bottom: 4px; color: var(--danger); }
+    .screening-safety .card-button { margin-top: 8px; }
+
     .profile-content { text-align: center; }
     .profile-content .therapist-photo { width: 82px; height: 82px; }
     .profile-content h3 { margin: 10px 0 3px; font-size: 17px; }
@@ -1783,8 +1836,9 @@
       .assistant-state h1 { font-size: 12px; }
       .connection-status { display: none; }
       .top-actions { flex: 0 0 auto; gap: 3px; }
-      #peerCallButton, #supportGroupsButton, #findTherapistButton, #ksusaButton { display: none; }
+      #peerCallButton, #supportGroupsButton, #findTherapistButton, #ksusaButton, #screeningButton { display: none; }
       .mobile-connections { display: block; }
+      .screening-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .icon-button { width: 33px; height: 33px; border-radius: 10px; }
       .find-therapist-button { width: 33px; min-height: 33px; padding: 0; justify-content: center; border-radius: 10px; }
       .find-therapist-button span { display: none; }
@@ -1966,6 +2020,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 15 6-6m-2-2 2-2a4.2 4.2 0 0 1 6 6l-3 3a4.2 4.2 0 0 1-6 0m-1 3-2 2a4.2 4.2 0 0 1-6-6l3-3a4.2 4.2 0 0 1 6 0" stroke-linecap="round"/></svg>
             Connect with KSUSA
           </button>
+          <button class="tool-button" id="mobileScreeningButton" type="button" data-open-screening aria-haspopup="dialog" aria-controls="screeningDialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Automatic Screening
+          </button>
         </nav>
       </div>
 
@@ -2071,6 +2129,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 15 6-6m-2-2 2-2a4.2 4.2 0 0 1 6 6l-3 3a4.2 4.2 0 0 1-6 0m-1 3-2 2a4.2 4.2 0 0 1-6-6l3-3a4.2 4.2 0 0 1 6 0" stroke-linecap="round"/></svg>
             <span>Connect with KSUSA</span>
           </button>
+          <button class="find-therapist-button" id="screeningButton" type="button" data-open-screening aria-label="Automatic Screening" aria-haspopup="dialog" aria-controls="screeningDialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Screening</span>
+          </button>
           <button class="icon-button" id="themeButton" type="button" aria-label="Switch to dark mode" title="Toggle theme">
             <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke-linejoin="round"/></svg>
             <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
@@ -2101,6 +2163,28 @@
       </div>
     </main>
   </div>
+
+  <dialog class="screening-dialog" id="screeningDialog" aria-labelledby="screeningTitle" aria-describedby="screeningIntro">
+    <header class="modal-head">
+      <div>
+        <p class="screening-kicker">Private self-check</p>
+        <h2 id="screeningTitle">Automatic Screening</h2>
+      </div>
+      <button class="icon-button" id="screeningClose" type="button" aria-label="Close screening">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="screening-body" id="screeningBody">
+      <p class="screening-intro" id="screeningIntro">Choose a questionnaire to check symptoms of depression or anxiety over the last two weeks. These tools are designed for adults. <strong>A score is not a diagnosis.</strong></p>
+      <p class="screening-privacy">No sign-in is needed. Tuliva does not save, send, or monitor your answers. Closing screening clears your answers and results.</p>
+      <div class="screening-tabs" role="tablist" aria-label="Choose a screening questionnaire">
+        <button class="screening-tab" id="screening-tab-phq9" type="button" role="tab" data-screening-tab="phq9" aria-selected="true" aria-controls="screening-panel-phq9"><strong>PHQ-9</strong><span>Depression symptoms</span></button>
+        <button class="screening-tab" id="screening-tab-gad7" type="button" role="tab" data-screening-tab="gad7" aria-selected="false" aria-controls="screening-panel-gad7" tabindex="-1"><strong>GAD-7</strong><span>Anxiety symptoms</span></button>
+      </div>
+      <div id="screeningPanels"></div>
+      <p class="screening-source">Questionnaires: <a href="https://www.phqscreeners.com/select-screener" target="_blank" rel="noopener noreferrer">PHQ Screeners</a>.</p>
+    </div>
+  </dialog>
 
   <dialog class="privacy-policy-dialog" id="privacyPolicyDialog" aria-labelledby="privacyPolicyTitle">
     <div class="modal-head">
@@ -2478,6 +2562,7 @@
     const therapistProfileContent = document.getElementById('therapistProfileContent');
     const supportGroupsDialog = document.getElementById('supportGroupsDialog');
     const ksusaDialog = document.getElementById('ksusaDialog');
+    const screeningDialog = document.getElementById('screeningDialog');
     const supportGroupGrid = document.getElementById('supportGroupGrid');
     const peerCallDialog = document.getElementById('peerCallDialog');
     const callLobby = document.getElementById('callLobby');
@@ -4627,11 +4712,13 @@
       if (leaving === 'professional-dashboard' && professionalDashboardDialog.open) professionalDashboardDialog.close();
       if (leaving === 'support-groups' && supportGroupsDialog.open) supportGroupsDialog.close();
       if (leaving === 'ksusa' && ksusaDialog.open) ksusaDialog.close();
+      if (leaving === 'screening' && screeningDialog.open) screeningDialog.close();
       if (leaving === 'privacy-policy' && document.getElementById('privacyPolicyDialog').open) document.getElementById('privacyPolicyDialog').close();
       if (leaving === 'calls' && peerCallDialog.open) closePeerCallCenter();
       activeHistoryView = event.state?.tulivaView || 'welcome';
       if (leaving === 'chat' && activeHistoryView === 'welcome') showTulivaWelcome();
       if (activeHistoryView === 'ksusa' && !ksusaDialog.open) ksusaDialog.showModal();
+      if (activeHistoryView === 'screening' && !screeningDialog.open) screeningDialog.showModal();
       historyNavigationInProgress = false;
     });
 
@@ -4650,6 +4737,7 @@
         if (professionalDashboardDialog.open) professionalDashboardDialog.close();
         if (supportGroupsDialog.open) supportGroupsDialog.close();
         if (ksusaDialog.open) ksusaDialog.close();
+        if (screeningDialog.open) screeningDialog.close();
         if (peerCallDialog.open) closePeerCallCenter();
       }
       pushTulivaView('chat');
@@ -4676,6 +4764,7 @@
       if (professionalDashboardDialog.open) professionalDashboardDialog.close();
       if (supportGroupsDialog.open) supportGroupsDialog.close();
       if (ksusaDialog.open) ksusaDialog.close();
+      if (screeningDialog.open) screeningDialog.close();
       if (peerCallDialog.open) closePeerCallCenter();
       historyNavigationInProgress = false;
       entryScreen.classList.remove('leaving');
@@ -4686,6 +4775,214 @@
       window.scrollTo(0, 0);
       scrollToLatest('auto');
       requestAnimationFrame(() => input.focus());
+    }
+
+    const SCREENING_TOOLS = {
+      phq9: {
+        name: 'PHQ-9',
+        symptoms: 'depressive symptoms',
+        bands: [[20, 'Severe'], [15, 'Moderately severe'], [10, 'Moderate'], [5, 'Mild'], [0, 'Minimal']],
+        safetyItem: 8,
+        questions: [
+          'Little interest or pleasure in doing things',
+          'Feeling down, depressed, or hopeless',
+          'Trouble falling or staying asleep, or sleeping too much',
+          'Feeling tired or having little energy',
+          'Poor appetite or overeating',
+          'Feeling bad about yourself - or that you are a failure or have let yourself or your family down',
+          'Trouble concentrating on things, such as reading the newspaper or watching television',
+          'Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual',
+          'Thoughts that you would be better off dead or of hurting yourself in some way'
+        ]
+      },
+      gad7: {
+        name: 'GAD-7',
+        symptoms: 'anxiety symptoms',
+        bands: [[15, 'Severe'], [10, 'Moderate'], [5, 'Mild'], [0, 'Minimal']],
+        questions: [
+          'Feeling nervous, anxious, or on edge',
+          'Not being able to stop or control worrying',
+          'Worrying too much about different things',
+          'Trouble relaxing',
+          'Being so restless that it is hard to sit still',
+          'Becoming easily annoyed or irritable',
+          'Feeling afraid as if something awful might happen'
+        ]
+      }
+    };
+
+    function scoreScreening(tool, answers) {
+      if (answers.length !== tool.questions.length || answers.some(answer => !Number.isInteger(answer) || answer < 0 || answer > 3)) return null;
+      const score = answers.reduce((sum, value) => sum + value, 0);
+      return {
+        score,
+        severity: tool.bands.find(([minimum]) => score >= minimum)[1],
+        showSafety: tool.safetyItem !== undefined && answers[tool.safetyItem] > 0
+      };
+    }
+
+    function initializeScreening() {
+      const body = document.getElementById('screeningBody');
+      const panels = document.getElementById('screeningPanels');
+      const tabs = [...screeningDialog.querySelectorAll('[data-screening-tab]')];
+      const frequencies = ['Not at all', 'Several days', 'More than half the days', 'Nearly every day'];
+      const safetyText = `<strong tabindex="-1">Support for your safety</strong>You reported thoughts of death or self-harm. Whatever your score, reach out to a qualified health professional or crisis service. If you might act on these thoughts or cannot stay safe, call local emergency services or go to the nearest emergency department now. If possible, ask someone you trust to stay with you. You do not need to finish this check to get help.`;
+      const safetyLink = '<a class="card-button danger" href="tel:999">Kenya emergency services: 999</a>';
+
+      panels.innerHTML = Object.entries(SCREENING_TOOLS).map(([key, tool]) => `
+        <section id="screening-panel-${key}" class="screening-panel" role="tabpanel" aria-labelledby="screening-tab-${key}" ${key === 'gad7' ? 'hidden' : ''}>
+          <form class="screening-form" method="dialog" autocomplete="off" novalidate>
+            <p>Over the <strong>last 2 weeks</strong>, how often have you been bothered by any of the following problems?</p>
+            <div class="screening-progress">
+              <progress value="0" max="${tool.questions.length}" aria-label="${tool.name} questions answered"></progress>
+              <span data-screening-count role="status">0 of ${tool.questions.length} answered</span>
+            </div>
+            ${tool.questions.map((question, index) => `
+              <fieldset class="screening-question">
+                <legend><span>${index + 1}.</span> ${escapeHTML(question)}</legend>
+                <div class="screening-options">
+                  ${frequencies.map((label, value) => `<label class="screening-option"><input type="radio" name="answer-${index}" value="${value}" required><span>${label}</span></label>`).join('')}
+                </div>
+              </fieldset>
+              ${index === tool.safetyItem ? `<aside class="screening-safety" data-screening-safety hidden><p role="alert">${safetyText}</p>${safetyLink}</aside>` : ''}
+            `).join('')}
+            <div>
+              <p class="screening-error" role="alert"></p>
+              <div class="screening-actions">
+                <button class="card-button" type="submit">See ${tool.name} result</button>
+                <button class="card-button secondary" type="reset">Clear answers</button>
+              </div>
+            </div>
+          </form>
+          <div class="screening-result" hidden>
+            ${tool.safetyItem !== undefined ? `<aside class="screening-safety" data-screening-result-safety hidden><p>${safetyText}</p>${safetyLink}</aside>` : ''}
+            <div class="screening-result-summary">
+              <div><p>${tool.name} result</p><h3 tabindex="-1" data-screening-severity></h3></div>
+              <div class="screening-score"><strong data-screening-score></strong> out of ${tool.questions.length * 3}</div>
+            </div>
+            <p>This reflects symptoms you reported over the last 2 weeks. It is not a diagnosis.</p>
+            <p data-screening-guidance></p>
+            <div class="screening-actions">
+              <button class="card-button secondary" type="button" data-screening-edit>Edit answers</button>
+              <button class="card-button secondary" type="button" data-screening-reset>Clear answers and result</button>
+            </div>
+          </div>
+        </section>
+      `).join('');
+
+      function selectTab(activeTab) {
+        tabs.forEach(tab => {
+          const active = tab === activeTab;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+        });
+        body.scrollTop = 0;
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', event => {
+          const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+            : event.key === 'ArrowRight' ? (index + 1) % tabs.length
+            : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : -1;
+          if (next < 0) return;
+          event.preventDefault();
+          selectTab(tabs[next]);
+          tabs[next].focus({ preventScroll: true });
+        });
+      });
+
+      const resetTools = Object.entries(SCREENING_TOOLS).map(([key, tool]) => {
+        const panel = document.getElementById(`screening-panel-${key}`);
+        const form = panel.querySelector('form');
+        const progress = form.querySelector('progress');
+        const count = form.querySelector('[data-screening-count]');
+        const error = form.querySelector('.screening-error');
+        const safety = form.querySelector('[data-screening-safety]');
+        const result = panel.querySelector('.screening-result');
+        const title = result.querySelector('[data-screening-severity]');
+        const total = result.querySelector('[data-screening-score]');
+        const guidance = result.querySelector('[data-screening-guidance]');
+        const resultSafety = result.querySelector('[data-screening-result-safety]');
+        const readAnswers = () => tool.questions.map((_, index) => {
+          const value = form.elements.namedItem(`answer-${index}`).value;
+          return /^[0-3]$/.test(value) ? Number(value) : null;
+        });
+
+        function refreshAnswers() {
+          const answers = readAnswers();
+          progress.value = answers.filter(answer => answer !== null).length;
+          const label = `${progress.value} of ${tool.questions.length} answered`;
+          if (count.textContent !== label) count.textContent = label;
+          error.textContent = '';
+          if (safety) safety.hidden = !(answers[tool.safetyItem] > 0);
+        }
+
+        function showAnswers(clear, focus) {
+          if (clear) form.reset();
+          result.hidden = true;
+          title.textContent = total.textContent = guidance.textContent = '';
+          if (resultSafety) resultSafety.hidden = true;
+          form.hidden = false;
+          refreshAnswers();
+          if (focus) form.querySelector('input').focus();
+        }
+
+        form.addEventListener('change', refreshAnswers);
+        form.addEventListener('reset', () => queueMicrotask(refreshAnswers));
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          const answers = readAnswers();
+          const outcome = scoreScreening(tool, answers);
+          if (!outcome) {
+            const missing = answers.indexOf(null);
+            error.textContent = `Please answer all ${tool.questions.length} questions to see your result.`;
+            form.elements.namedItem(`answer-${missing}`)?.[0]?.focus();
+            return;
+          }
+          title.textContent = `${outcome.severity} ${tool.symptoms}`;
+          total.textContent = String(outcome.score);
+          if (resultSafety) resultSafety.hidden = !outcome.showSafety;
+          guidance.hidden = outcome.showSafety;
+          guidance.textContent = outcome.score >= 15
+            ? 'Consider arranging an assessment with a qualified health professional soon. You can bring this score if it helps you describe how you have been feeling.'
+            : outcome.score >= 10
+              ? 'Consider discussing these symptoms with a qualified health professional, especially if they are making daily life harder.'
+              : 'If your symptoms concern you or affect daily life, you can seek support regardless of this score.';
+          form.hidden = true;
+          result.hidden = false;
+          const heading = outcome.showSafety ? resultSafety.querySelector('strong') : title;
+          heading.focus({ preventScroll: true });
+          result.scrollIntoView({ block: 'start' });
+        });
+        result.querySelector('[data-screening-edit]').addEventListener('click', () => showAnswers(false, true));
+        result.querySelector('[data-screening-reset]').addEventListener('click', () => showAnswers(true, true));
+        return () => showAnswers(true, false);
+      });
+
+      document.querySelectorAll('[data-open-screening]').forEach(button => {
+        button.addEventListener('click', () => {
+          if (sidePanel.classList.contains('open')) {
+            closePanel();
+            document.getElementById('panelOpen').focus();
+          }
+          pushTulivaView('screening');
+          if (!screeningDialog.open) screeningDialog.showModal();
+        });
+      });
+      const close = () => closeTulivaView('screening', () => screeningDialog.close());
+      document.getElementById('screeningClose').addEventListener('click', close);
+      screeningDialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        close();
+      });
+      const clearScreening = () => {
+        resetTools.forEach(reset => reset());
+        selectTab(tabs[0]);
+      };
+      screeningDialog.addEventListener('close', clearScreening);
+      window.addEventListener('pagehide', clearScreening);
     }
 
     function localDateKey(date = new Date()) {
@@ -5915,6 +6212,7 @@
     history.replaceState({ tuliva: true, tulivaView: 'welcome' }, '', `${location.pathname}${location.search}#welcome`);
     activeHistoryView = 'welcome';
     initializeTheme();
+    initializeScreening();
     renderConversation();
     renderMoodTracker();
     renderTherapistDirectory();
