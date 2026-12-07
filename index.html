@@ -3,70 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#f3f7fb">
+  <meta name="theme-color" content="#fbf2e7">
   <meta name="description" content="Tuliva is a private, supportive mental wellness companion with guided coping tools.">
   <title>Tuliva | Your calm in the wave</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #e5fbff;
-      --bg-deep: #f0eaff;
-      --surface: rgba(255, 255, 255, 0.9);
-      --surface-solid: #ffffff;
-      --surface-soft: #effbff;
-      --surface-hover: #ddf5ff;
-      --text: #12364b;
-      --text-soft: #4f7488;
-      --muted: #7696a6;
-      --border: rgba(40, 125, 164, 0.17);
-      --primary: #378fd1;
-      --primary-dark: #246fb8;
-      --purple: #896ee2;
-      --teal: #27c1b0;
-      --aqua: #38cfe0;
-      --coral: #f36f89;
-      --sun: #f3b84c;
-      --teal-soft: rgba(39, 193, 176, 0.17);
-      --blue-soft: rgba(55, 143, 209, 0.15);
-      --purple-soft: rgba(137, 110, 226, 0.16);
-      --danger: #d34e68;
-      --danger-soft: #fff0f5;
-      --danger-border: rgba(211, 78, 104, 0.27);
-      --success: #2fa982;
-      --shadow: 0 28px 90px rgba(45, 102, 145, 0.2);
-      --shadow-small: 0 10px 30px rgba(45, 102, 145, 0.14);
-      --focus: 0 0 0 4px rgba(55, 143, 209, 0.2);
+      --bg: #fbf2e7;
+      --bg-deep: #f0e5ee;
+      --surface: rgba(255, 251, 245, 0.94);
+      --surface-solid: #fffaf3;
+      --surface-soft: #f6f0e9;
+      --surface-hover: #f2e7ef;
+      --text: #2c2430;
+      --text-soft: #514658;
+      --muted: #665968;
+      --border: rgba(94, 70, 93, 0.19);
+      --primary: #634276;
+      --primary-dark: #513462;
+      --purple: #785087;
+      --teal: #366554;
+      --rose: #863b52;
+      --amber: #754626;
+      --sky: #385e6c;
+      --coral: #dc927f;
+      --sun: #e5b579;
+      --teal-soft: #e1eee4;
+      --purple-soft: #eee3f5;
+      --rose-soft: #f7e4ea;
+      --amber-soft: #f8ead5;
+      --sky-soft: #e5eef1;
+      --brand-fill: linear-gradient(145deg, #3b5f50, #634677 65%, #873f56);
+      --action-fill: linear-gradient(125deg, #604078, #75425f);
+      --green-fill: linear-gradient(135deg, #345a4d, #3d6756);
+      --danger: #a02f45;
+      --danger-soft: #fcecf0;
+      --danger-border: rgba(160, 47, 69, 0.3);
+      --success: #33705a;
+      --overlay: rgba(36, 26, 36, 0.52);
+      --shadow: 0 28px 90px rgba(70, 45, 65, 0.17);
+      --shadow-small: 0 10px 24px rgba(70, 45, 65, 0.11);
+      --focus: 0 0 0 4px rgba(99, 66, 118, 0.21);
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #081a24;
-      --bg-deep: #21163a;
-      --surface: rgba(17, 42, 54, 0.88);
-      --surface-solid: #142d3a;
-      --surface-soft: #1b3847;
-      --surface-hover: #254b5d;
-      --text: #f1fcff;
-      --text-soft: #b5d4df;
-      --muted: #82a9b8;
-      --border: rgba(173, 231, 247, 0.15);
-      --primary: #69c7ff;
-      --primary-dark: #4699db;
-      --purple: #b29cff;
-      --teal: #59dfcc;
-      --aqua: #69dfef;
-      --coral: #ff8ea3;
-      --sun: #ffd06d;
-      --teal-soft: rgba(89, 223, 204, 0.17);
-      --blue-soft: rgba(105, 199, 255, 0.16);
-      --purple-soft: rgba(178, 156, 255, 0.18);
-      --danger: #ff8794;
-      --danger-soft: rgba(126, 39, 53, 0.25);
-      --danger-border: rgba(255, 135, 148, 0.23);
-      --success: #68cba7;
+      --bg: #211a24;
+      --bg-deep: #242d27;
+      --surface: rgba(38, 31, 42, 0.96);
+      --surface-solid: #28212b;
+      --surface-soft: #342b36;
+      --surface-hover: #423448;
+      --text: #fbf3ef;
+      --text-soft: #e2d2df;
+      --muted: #c3afc2;
+      --border: rgba(219, 194, 219, 0.21);
+      --primary: #e1bbea;
+      --primary-dark: #f2d2f1;
+      --purple: #d9a8e9;
+      --teal: #a5d9be;
+      --rose: #f2abbc;
+      --amber: #fac58e;
+      --sky: #aad5e1;
+      --coral: #de8f87;
+      --sun: #e9b979;
+      --teal-soft: #243c32;
+      --purple-soft: #43324c;
+      --rose-soft: #492e3c;
+      --amber-soft: #423228;
+      --sky-soft: #283b42;
+      --brand-fill: linear-gradient(145deg, #3d6758, #6e4c85 65%, #874763);
+      --action-fill: linear-gradient(125deg, #704887, #82475f);
+      --green-fill: linear-gradient(135deg, #365e50, #426f5b);
+      --danger: #ffb1bd;
+      --danger-soft: #482a35;
+      --danger-border: rgba(255, 177, 189, 0.35);
+      --success: #a5d9be;
+      --overlay: rgba(16, 13, 18, 0.68);
       --shadow: 0 30px 100px rgba(0, 0, 0, 0.42);
       --shadow-small: 0 12px 34px rgba(0, 0, 0, 0.3);
-      --focus: 0 0 0 4px rgba(117, 179, 213, 0.19);
+      --focus: 0 0 0 4px rgba(225, 187, 234, 0.22);
     }
 
     * { box-sizing: border-box; }
@@ -79,9 +95,9 @@
       overflow: hidden;
       color: var(--text);
       background:
-        radial-gradient(circle at 7% 6%, rgba(47, 211, 200, 0.28), transparent 30%),
-        radial-gradient(circle at 93% 9%, rgba(151, 111, 238, 0.26), transparent 31%),
-        radial-gradient(circle at 74% 95%, rgba(60, 154, 235, 0.22), transparent 32%),
+        radial-gradient(ellipse at 7% 6%, var(--teal-soft), transparent 38%),
+        radial-gradient(ellipse at 93% 9%, var(--purple-soft), transparent 40%),
+        radial-gradient(ellipse at 74% 95%, var(--rose-soft), transparent 44%),
         linear-gradient(145deg, var(--bg), var(--bg-deep));
       font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       transition: color 240ms ease, background 240ms ease;
@@ -93,8 +109,8 @@
     a { color: inherit; }
 
     :focus-visible {
-      outline: none;
-      box-shadow: var(--focus);
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .ambient {
@@ -110,7 +126,7 @@
       height: 330px;
       top: -120px;
       left: -90px;
-      background: rgba(75, 178, 175, 0.16);
+      background: var(--teal-soft);
     }
 
     .ambient.two {
@@ -118,7 +134,7 @@
       height: 380px;
       right: -130px;
       bottom: -150px;
-      background: rgba(126, 109, 201, 0.17);
+      background: var(--rose-soft);
     }
 
     .entry-screen {
@@ -130,9 +146,9 @@
       padding: 24px;
       overflow-y: auto;
       background:
-        radial-gradient(circle at 10% 12%, rgba(77, 183, 170, 0.22), transparent 32%),
-        radial-gradient(circle at 90% 9%, rgba(129, 117, 199, 0.22), transparent 30%),
-        radial-gradient(circle at 74% 92%, rgba(74, 132, 168, 0.18), transparent 32%),
+        radial-gradient(ellipse at 12% 80%, var(--teal-soft), transparent 46%),
+        radial-gradient(ellipse at 92% 12%, var(--purple-soft), transparent 44%),
+        radial-gradient(ellipse at 75% 95%, var(--amber-soft), transparent 35%),
         linear-gradient(145deg, var(--bg), var(--bg-deep));
       transition: opacity 360ms ease, visibility 360ms ease;
     }
@@ -149,7 +165,7 @@
       border: 1px solid var(--border);
       border-radius: 32px;
       background: var(--surface);
-      box-shadow: 0 35px 110px rgba(34, 74, 89, 0.2);
+      box-shadow: var(--shadow);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
       animation: entry-rise 650ms cubic-bezier(0.18, 0.82, 0.25, 1) both;
@@ -160,7 +176,7 @@
       flex-direction: column;
       justify-content: center;
       padding: clamp(34px, 6vw, 68px);
-      background: rgba(255, 255, 255, 0.035);
+      background: var(--surface-solid);
     }
 
     .entry-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 52px; }
@@ -177,15 +193,15 @@
       padding: 7px 10px;
       border: 1px solid var(--border);
       border-radius: 999px;
-      color: var(--primary);
-      background: var(--blue-soft);
+      color: var(--teal);
+      background: var(--teal-soft);
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    .entry-eyebrow::before { width: 6px; height: 6px; border-radius: 50%; content: ""; background: var(--success); box-shadow: 0 0 0 4px rgba(72, 168, 133, 0.12); }
+    .entry-eyebrow::before { width: 6px; height: 6px; border-radius: 50%; content: ""; background: var(--success); }
 
     .entry-main h2 {
       max-width: 580px;
@@ -197,7 +213,7 @@
 
     .entry-main h2 span {
       color: transparent;
-      background: linear-gradient(110deg, var(--teal), var(--primary), var(--purple));
+      background: linear-gradient(110deg, var(--primary), var(--rose));
       background-clip: text;
       -webkit-background-clip: text;
     }
@@ -213,13 +229,13 @@
       border: 1px solid var(--border);
       border-radius: 13px;
       color: var(--text-soft);
-      background: linear-gradient(135deg, var(--teal-soft), var(--purple-soft));
+      background: linear-gradient(135deg, var(--amber-soft), var(--rose-soft));
       font-size: 11px;
       font-weight: 650;
       line-height: 1.55;
     }
 
-    .entry-affirmation svg { flex: 0 0 auto; width: 18px; color: var(--purple); }
+    .entry-affirmation svg { flex: 0 0 auto; width: 18px; color: var(--rose); }
     .entry-actions { display: flex; flex-wrap: wrap; gap: 12px; width: min(100%, 520px); margin-top: 27px; }
 
     .entry-button {
@@ -251,14 +267,14 @@
       border-radius: 54% 46% 52% 48% / 47% 54% 46% 53%;
       color: #fff;
       background:
-        radial-gradient(circle at 24% 14%, rgba(255, 255, 255, 0.46), transparent 23%),
-        linear-gradient(120deg, #ff4567, #d82d54, #ef4d4d, #c82750, #ff4567);
+        radial-gradient(circle at 24% 14%, rgba(255, 255, 255, 0.1), transparent 23%),
+        linear-gradient(120deg, #be2647, #a92548, #c23044, #982746, #be2647);
       background-size: 300% 300%;
       box-shadow: 0 16px 36px rgba(201, 42, 79, 0.38);
       font-size: 16px;
       font-weight: 900;
       letter-spacing: 0.01em;
-      text-shadow: 0 2px 8px rgba(35, 51, 110, 0.28);
+      text-shadow: 0 2px 8px rgba(75, 17, 34, 0.28);
       transform-origin: center;
       animation: entry-cta-bubble 1.55s ease-in-out infinite, entry-cta-gradient 5s ease infinite;
       margin-bottom: 16px;
@@ -289,8 +305,8 @@
       animation: entry-bubble-dots 1.55s ease-in-out infinite;
     }
 
-    .entry-button.primary svg { width: 38px; height: 38px; padding: 9px; border: 1px solid rgba(255, 255, 255, 0.44); border-radius: 50%; background: rgba(255, 255, 255, 0.24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 5px 12px rgba(42, 68, 135, 0.2); }
-    .call-invite-entry { position: relative; z-index: 1; flex: 0 0 100%; min-height: 50px; color: #fff; border-color: transparent; border-radius: 999px; background: linear-gradient(120deg, var(--teal), var(--primary), var(--purple)); box-shadow: 0 10px 24px rgba(64, 128, 177, 0.25); font-size: 12px; }
+    .entry-button.primary svg { width: 38px; height: 38px; padding: 9px; border: 1px solid rgba(255, 255, 255, 0.44); border-radius: 50%; background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 5px 12px rgba(75, 17, 34, 0.2); }
+    .call-invite-entry { position: relative; z-index: 1; flex: 0 0 100%; min-height: 50px; color: #fff; border-color: transparent; border-radius: 999px; background: var(--green-fill); box-shadow: var(--shadow-small); font-size: 12px; }
     .call-invite-entry[hidden] { display: none; }
 
     .entry-button:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-small); }
@@ -307,10 +323,11 @@
       justify-content: flex-end;
       overflow: hidden;
       padding: 44px 34px;
-      color: #fff;
+      color: var(--text);
       background:
-        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.22), transparent 27%),
-        linear-gradient(155deg, #69bdb1, #4a84a8 52%, #7469b4);
+        radial-gradient(ellipse at 85% 4%, var(--amber-soft), transparent 52%),
+        radial-gradient(ellipse at 0% 48%, var(--teal-soft), transparent 62%),
+        linear-gradient(150deg, var(--teal-soft), var(--purple-soft) 54%, var(--rose-soft));
     }
 
     .entry-orbit {
@@ -319,13 +336,14 @@
       left: 50%;
       width: 240px;
       height: 240px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid var(--border);
       border-radius: 50%;
+      background: conic-gradient(from 30deg, var(--teal-soft), var(--amber-soft), var(--rose-soft), var(--purple-soft), var(--teal-soft));
       transform: translateX(-50%);
     }
 
-    .entry-orbit::before, .entry-orbit::after { position: absolute; inset: 24px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50%; content: ""; }
-    .entry-orbit::after { inset: 52px; background: rgba(255, 255, 255, 0.07); }
+    .entry-orbit::before, .entry-orbit::after { position: absolute; inset: 24px; border: 1px solid var(--border); border-radius: 50%; content: ""; }
+    .entry-orbit::after { inset: 52px; background: var(--surface); }
 
     .entry-mark {
       position: absolute;
@@ -334,22 +352,23 @@
       left: 50%;
       width: 118px;
       height: 118px;
-      color: #fff;
+      color: var(--teal);
       transform: translateX(-50%);
       animation: entry-float 4s ease-in-out infinite;
-      filter: drop-shadow(0 16px 25px rgba(27, 66, 87, 0.22));
+      filter: drop-shadow(0 10px 20px rgba(70, 45, 65, 0.17));
     }
 
     .entry-visual-copy { position: relative; z-index: 2; }
     .entry-visual-copy h3 { margin: 0 0 9px; font-size: 24px; line-height: 1.15; letter-spacing: -0.035em; }
-    .entry-visual-copy > p { margin: 0; color: rgba(255, 255, 255, 0.78); font-size: 11px; line-height: 1.6; }
+    .entry-visual-copy > p { margin: 0; color: var(--text-soft); font-size: 11px; line-height: 1.6; }
 
     .entry-strength {
       margin-top: 20px;
       padding: 14px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.11);
+      color: var(--primary-dark);
+      background: var(--surface);
       backdrop-filter: blur(10px);
       font-size: 13px;
       font-weight: 800;
@@ -387,6 +406,7 @@
     }
 
     .app-shell {
+      position: relative;
       display: grid;
       grid-template-columns: 286px minmax(0, 1fr);
       width: min(1240px, calc(100% - 34px));
@@ -410,7 +430,7 @@
       padding: 20px 17px;
       overflow-y: auto;
       border-right: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: linear-gradient(180deg, var(--surface-solid) 12%, var(--teal-soft) 64%, var(--surface-soft));
       scrollbar-width: thin;
     }
 
@@ -429,8 +449,8 @@
       height: 44px;
       border-radius: 15px;
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary) 55%, var(--purple));
-      box-shadow: 0 10px 25px rgba(70, 132, 159, 0.3);
+      background: var(--brand-fill);
+      box-shadow: var(--shadow-small);
     }
 
     .logo svg { width: 27px; height: 27px; }
@@ -471,8 +491,8 @@
       padding: 11px 14px;
       border-radius: 13px;
       color: #fff;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      box-shadow: 0 9px 22px rgba(57, 111, 143, 0.23);
+      background: var(--action-fill);
+      box-shadow: var(--shadow-small);
       font-size: 13px;
       font-weight: 750;
     }
@@ -483,7 +503,7 @@
 
     .section-label {
       margin: 22px 8px 9px;
-      color: var(--muted);
+      color: var(--teal);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.13em;
@@ -507,14 +527,14 @@
     }
 
     .tool-button:hover { color: var(--text); background: var(--surface-hover); }
-    .tool-button svg { width: 17px; color: var(--primary); }
+    .tool-button svg { width: 17px; color: var(--connection-ink, var(--primary)); }
     .mobile-connections { display: none; }
 
     .mood-card {
       padding: 15px;
       border: 1px solid var(--border);
       border-radius: 17px;
-      background: linear-gradient(145deg, var(--teal-soft), var(--purple-soft));
+      background: linear-gradient(150deg, var(--amber-soft) 38%, var(--teal-soft));
     }
 
     .mood-card h2 { margin: 0; font-size: 13px; }
@@ -533,11 +553,11 @@
       padding: 0;
       border: 1px solid transparent;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.22);
+      background: var(--surface-solid);
       font-size: 19px;
     }
 
-    .mood-option:hover { transform: translateY(-2px); background: var(--surface-solid); }
+    .mood-option:hover { transform: translateY(-2px); background: var(--surface-hover); }
     .mood-option.selected { border-color: var(--primary); background: var(--surface-solid); box-shadow: var(--focus); }
 
     .mood-chart {
@@ -576,8 +596,10 @@
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: var(--surface-soft);
+      background: var(--surface-solid);
     }
+
+    .resource-group[open] { background: var(--purple-soft); }
 
     .resource-group summary {
       display: flex;
@@ -633,7 +655,7 @@
       min-height: 74px;
       padding: 13px 22px;
       border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.025);
+      background: linear-gradient(105deg, var(--surface-solid) 50%, var(--purple-soft));
     }
 
     .assistant-state { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -647,8 +669,8 @@
       height: 40px;
       border-radius: 14px;
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple));
-      box-shadow: 0 8px 20px rgba(65, 127, 150, 0.24);
+      background: var(--brand-fill);
+      box-shadow: var(--shadow-small);
     }
 
     .assistant-avatar svg { width: 22px; }
@@ -675,7 +697,7 @@
 
     .status-pip { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
     .status-pip.local { background: var(--primary); }
-    .status-pip.error { background: #dc9a50; }
+    .status-pip.error { background: var(--amber); }
 
     .top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 
@@ -703,6 +725,10 @@
       scroll-behavior: smooth;
       scrollbar-color: var(--border) transparent;
       scrollbar-width: thin;
+      background:
+        radial-gradient(ellipse at 100% 0%, var(--purple-soft), transparent 42%),
+        radial-gradient(ellipse at 0% 98%, var(--amber-soft), transparent 48%),
+        var(--surface-solid);
     }
 
     .messages::-webkit-scrollbar { width: 6px; }
@@ -745,9 +771,9 @@
       font-weight: 850;
     }
 
-    .message-avatar.bot { color: #fff; background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple)); }
+    .message-avatar.bot { color: #fff; background: var(--brand-fill); }
     .message-avatar.bot svg { width: 16px; }
-    .message-avatar.user { color: var(--primary); background: var(--blue-soft); }
+    .message-avatar.user { color: var(--primary); background: var(--purple-soft); }
     .message-content { min-width: 0; max-width: min(78%, 620px); }
     .message-content.wide { width: min(100%, 620px); max-width: calc(100% - 40px); }
 
@@ -764,8 +790,7 @@
       padding: 13px 15px;
       border: 1px solid var(--border);
       border-radius: 6px 18px 18px 18px;
-      background: var(--surface-soft);
-      box-shadow: 0 5px 16px rgba(34, 69, 80, 0.04);
+      background: var(--teal-soft);
       font-size: 13px;
       line-height: 1.62;
       overflow-wrap: anywhere;
@@ -776,14 +801,14 @@
       border: 0;
       border-radius: 18px 6px 18px 18px;
       color: #fff;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      box-shadow: 0 9px 23px rgba(55, 108, 141, 0.19);
+      background: var(--action-fill);
+      box-shadow: var(--shadow-small);
     }
 
     .welcome-bubble {
       overflow: hidden;
       padding: 0;
-      background: linear-gradient(145deg, var(--surface-soft), var(--purple-soft));
+      background: linear-gradient(140deg, var(--surface-solid) 10%, var(--purple-soft) 78%, var(--rose-soft));
     }
 
     .welcome-copy { padding: 17px 18px 14px; }
@@ -824,7 +849,7 @@
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 18px;
-      background: var(--surface-soft);
+      background: var(--surface-solid);
       box-shadow: var(--shadow-small);
     }
 
@@ -834,7 +859,7 @@
       gap: 10px;
       padding: 14px 16px;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(135deg, var(--blue-soft), var(--purple-soft));
+      background: linear-gradient(110deg, var(--card-tint, var(--purple-soft)), var(--surface-solid));
     }
 
     .card-head-icon {
@@ -843,7 +868,7 @@
       width: 31px;
       height: 31px;
       border-radius: 10px;
-      color: var(--primary);
+      color: var(--card-ink, var(--primary));
       background: var(--surface-solid);
     }
 
@@ -868,15 +893,15 @@
       height: 104px;
       border-radius: 50%;
       color: #fff;
-      background: linear-gradient(145deg, var(--teal), var(--primary), var(--purple));
-      box-shadow: 0 0 0 14px rgba(84, 169, 174, 0.08), 0 15px 38px rgba(60, 127, 149, 0.24);
+      background: var(--green-fill);
+      box-shadow: 0 0 0 14px var(--teal-soft), var(--shadow-small);
       transform: scale(0.78);
       transition-property: transform, box-shadow;
       transition-timing-function: ease-in-out;
       transition-duration: 600ms;
     }
 
-    .breath-orb.inhale { transform: scale(1.4); transition-duration: 4s; box-shadow: 0 0 0 26px rgba(84, 169, 174, 0.08), 0 18px 45px rgba(60, 127, 149, 0.27); }
+    .breath-orb.inhale { transform: scale(1.4); transition-duration: 4s; box-shadow: 0 0 0 26px var(--teal-soft), var(--shadow-small); }
     .breath-orb.hold { transform: scale(1.4); transition-duration: 200ms; }
     .breath-orb.exhale { transform: scale(0.78); transition-duration: 8s; }
     .breath-orb span { font-size: 12px; font-weight: 800; text-align: center; }
@@ -891,15 +916,15 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       color: #fff;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: var(--action-fill);
       font-size: 10px;
       font-weight: 800;
       text-decoration: none;
     }
 
     .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-    .card-button.secondary { color: var(--text); background: var(--surface-solid); }
-    .card-button.danger { background: linear-gradient(135deg, #c45463, #a23d4c); }
+    .card-button.secondary { color: var(--primary-dark); background: var(--surface-soft); }
+    .card-button.danger { background: linear-gradient(135deg, #992b42, #a63750); }
 
     .grounding-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
     .grounding-step {
@@ -918,23 +943,23 @@
     .grounding-step b { display: grid; flex: 0 0 auto; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--surface-hover); color: var(--primary); }
     .grounding-step.active { color: var(--text); border-color: var(--primary); box-shadow: var(--focus); }
     .grounding-step.complete { opacity: 0.58; }
-    .grounding-step.complete b { color: #fff; background: var(--success); }
+    .grounding-step.complete b { color: var(--success); background: var(--teal-soft); }
     .grounding-note { margin: 10px 0 0; color: var(--text-soft); font-size: 10px; line-height: 1.55; }
 
     .affirmation-quote {
       margin: 0;
       padding: 20px;
-      border-left: 3px solid var(--purple);
+      border-left: 3px solid var(--rose);
       border-radius: 4px 13px 13px 4px;
       color: var(--text);
-      background: var(--purple-soft);
+      background: var(--rose-soft);
       font-size: 14px;
       font-weight: 650;
       line-height: 1.6;
     }
 
     .crisis-card { border-color: var(--danger-border); background: var(--danger-soft); }
-    .crisis-card .card-head { border-color: var(--danger-border); background: rgba(182, 76, 91, 0.08); }
+    .crisis-card .card-head { border-color: var(--danger-border); background: linear-gradient(105deg, var(--rose-soft), var(--danger-soft)); }
     .crisis-card .card-head-icon { color: var(--danger); }
     .crisis-copy { margin: 0; color: var(--text); font-size: 11px; line-height: 1.65; }
     .crisis-copy strong { color: var(--danger); }
@@ -984,8 +1009,7 @@
 
     .support-tab.active {
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary));
-      box-shadow: 0 6px 16px rgba(57, 111, 143, 0.18);
+      background: var(--action-fill);
     }
 
     .support-panel[hidden] { display: none; }
@@ -1026,16 +1050,15 @@
       padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      color: var(--primary-dark);
-      background: linear-gradient(135deg, var(--teal-soft), var(--blue-soft));
+      color: var(--connection-ink, var(--primary-dark));
+      background: var(--connection-tint, var(--purple-soft));
       cursor: pointer;
       font-size: 10px;
       font-weight: 800;
       transition: transform 170ms ease, border-color 170ms ease;
     }
 
-    [data-theme="dark"] .find-therapist-button { color: var(--primary); }
-    .find-therapist-button:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .find-therapist-button:hover { transform: translateY(-1px); border-color: var(--connection-ink, var(--primary)); }
     .find-therapist-button svg { width: 17px; }
 
     .chat-therapist-grid { display: grid; gap: 8px; margin-top: 12px; }
@@ -1057,7 +1080,7 @@
       border: 2px solid var(--surface-solid);
       border-radius: 50%;
       object-fit: cover;
-      box-shadow: 0 4px 12px rgba(35, 75, 91, 0.16);
+      box-shadow: var(--shadow-small);
     }
 
     .chat-therapist strong { display: block; font-size: 10px; }
@@ -1112,8 +1135,8 @@
       border: 0;
       border-radius: 13px;
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary-dark));
-      box-shadow: 0 8px 18px rgba(51, 110, 135, 0.24);
+      background: var(--green-fill);
+      box-shadow: var(--shadow-small);
       cursor: pointer;
     }
 
@@ -1137,14 +1160,14 @@
       padding: 7px 10px;
       border: 1px solid var(--border);
       border-radius: 999px;
-      color: var(--text-soft);
-      background: var(--surface);
+      color: var(--chip-ink, var(--text-soft));
+      background: var(--chip-tint, var(--surface));
       font-size: 9px;
       font-weight: 750;
       white-space: nowrap;
     }
 
-    .chip:hover:not(:disabled) { color: var(--primary); border-color: var(--primary); background: var(--blue-soft); transform: translateY(-1px); }
+    .chip:hover:not(:disabled) { border-color: var(--chip-ink, var(--primary)); transform: translateY(-1px); }
     .chip:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .privacy-line {
@@ -1174,8 +1197,8 @@
 
     dialog:not([open]) { display: none !important; }
 
-    dialog::backdrop { background: rgba(7, 20, 25, 0.55); backdrop-filter: blur(7px); }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+    dialog::backdrop { background: var(--overlay); backdrop-filter: blur(7px); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--border); background: linear-gradient(105deg, var(--dialog-tint, var(--purple-soft)), var(--surface-solid) 90%); }
     .modal-head h2 { margin: 0; font-size: 16px; }
     .modal-head-actions { display: flex; align-items: center; gap: 7px; }
     .modal-body { display: grid; gap: 14px; max-height: min(68vh, 590px); padding: 18px 20px; overflow-y: auto; }
@@ -1218,12 +1241,11 @@
       padding: 15px;
       border: 1px solid var(--border);
       border-radius: 17px;
-      background: var(--surface-soft);
-      box-shadow: 0 7px 20px rgba(37, 73, 91, 0.07);
+      background: linear-gradient(150deg, var(--purple-soft), var(--surface-solid) 70%);
       transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
     }
 
-    .therapist-card:hover { transform: translateY(-3px); border-color: rgba(74, 132, 168, 0.35); box-shadow: var(--shadow-small); }
+    .therapist-card:hover { transform: translateY(-3px); border-color: var(--purple); box-shadow: var(--shadow-small); }
     .therapist-card-top { display: flex; align-items: center; gap: 10px; }
     .therapist-photo {
       width: 55px;
@@ -1232,7 +1254,7 @@
       border: 3px solid var(--surface-solid);
       border-radius: 50%;
       object-fit: cover;
-      box-shadow: 0 7px 18px rgba(35, 75, 91, 0.16);
+      box-shadow: var(--shadow-small);
     }
 
     .provider-avatar {
@@ -1244,8 +1266,8 @@
       border: 3px solid var(--surface-solid);
       border-radius: 50%;
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple));
-      box-shadow: 0 7px 18px rgba(35, 75, 91, 0.16);
+      background: var(--brand-fill);
+      box-shadow: var(--shadow-small);
       font-size: 10px;
       font-weight: 850;
     }
@@ -1265,13 +1287,12 @@
       font-weight: 800;
     }
 
-    .availability-badge::before { width: 5px; height: 5px; border-radius: 50%; content: ""; background: #d39a55; }
-    .availability-badge.today { color: #257a60; background: rgba(72, 168, 133, 0.12); }
+    .availability-badge::before { width: 5px; height: 5px; border-radius: 50%; content: ""; background: var(--amber); }
+    .availability-badge.today { color: var(--success); background: var(--teal-soft); }
     .availability-badge.today::before { background: var(--success); }
-    [data-theme="dark"] .availability-badge.today { color: var(--success); }
 
     .therapist-meta { display: flex; flex-wrap: wrap; gap: 6px 9px; margin: 12px 0 8px; color: var(--text-soft); font-size: 8px; }
-    .therapist-rating { color: #d79635; font-weight: 800; }
+    .therapist-rating { color: var(--amber); font-weight: 800; }
     .therapist-bio { flex: 1; margin: 0; color: var(--text-soft); font-size: 9px; line-height: 1.5; }
     .therapist-languages { margin-top: 9px; color: var(--muted); font-size: 8px; }
     .therapist-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
@@ -1283,7 +1304,7 @@
       border: 1px solid var(--border);
       border-radius: 11px;
       color: var(--text-soft);
-      background: var(--blue-soft);
+      background: var(--amber-soft);
       font-size: 8px;
       line-height: 1.5;
     }
@@ -1291,7 +1312,7 @@
     .account-dialog { width: min(560px, calc(100% - 28px)); }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-soft); }
     .auth-tab { padding: 9px; border: 0; border-radius: 9px; color: var(--text-soft); background: transparent; cursor: pointer; font-size: 9px; font-weight: 850; }
-    .auth-tab.active { color: #fff; background: linear-gradient(135deg, var(--teal), var(--primary)); }
+    .auth-tab.active { color: #fff; background: var(--action-fill); }
     .auth-panel[hidden], .account-view[hidden] { display: none; }
     .auth-form { display: grid; gap: 11px; margin-top: 14px; }
     .auth-form .call-primary { margin-top: 0; }
@@ -1299,21 +1320,23 @@
     .auth-message { min-height: 16px; margin: 2px 0 0; color: var(--text-soft); font-size: 8px; line-height: 1.5; }
     .auth-message.error { color: var(--danger); }
 
-    .account-summary { display: flex; align-items: center; gap: 11px; padding: 13px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-soft); }
-    .account-avatar { display: grid; flex: 0 0 auto; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #fff; background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple)); font-size: 12px; font-weight: 850; }
+    .account-summary { display: flex; align-items: center; gap: 11px; padding: 13px; border: 1px solid var(--border); border-radius: 13px; background: linear-gradient(120deg, var(--purple-soft), var(--surface-solid)); }
+    .account-avatar { display: grid; flex: 0 0 auto; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #fff; background: var(--brand-fill); font-size: 12px; font-weight: 850; }
     .account-summary strong { display: block; overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-    .account-summary span { display: inline-block; margin-top: 4px; padding: 3px 6px; border-radius: 999px; color: var(--primary); background: var(--blue-soft); font-size: 7px; font-weight: 800; }
+    .account-summary span { display: inline-block; margin-top: 4px; padding: 3px 6px; border-radius: 999px; color: var(--primary); background: var(--purple-soft); font-size: 7px; font-weight: 800; }
     .account-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .account-name-editor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 7px; margin-top: 12px; }
     .account-name-editor .card-button { min-height: 41px; }
-    .account-name-editor .card-button.saved { color: #fff; border-color: var(--success); background: var(--success); box-shadow: 0 7px 18px rgba(47, 169, 130, 0.22); }
+    .account-name-editor .card-button.saved { color: #fff; border-color: var(--success); background: var(--green-fill); box-shadow: var(--shadow-small); }
     .account-section-title { margin: 18px 0 8px; color: var(--text-soft); font-size: 9px; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
 
     .appointment-list { display: grid; gap: 7px; max-height: 290px; overflow-y: auto; }
     .appointment-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 11px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); }
     .appointment-item strong { display: block; font-size: 9px; }
     .appointment-item span { display: block; margin-top: 3px; color: var(--text-soft); font-size: 7px; line-height: 1.4; }
-    .appointment-status { display: inline-flex !important; align-items: center; width: fit-content; padding: 3px 6px; border-radius: 999px; color: var(--primary) !important; background: var(--blue-soft); font-weight: 800; text-transform: capitalize; }
+    .appointment-item .appointment-status { display: inline-flex; align-items: center; width: fit-content; padding: 3px 6px; border-radius: 999px; color: var(--status-ink, var(--primary)); background: var(--status-tint, var(--purple-soft)); font-weight: 800; text-transform: capitalize; }
+    .appointment-item.status-pending { --status-ink: var(--amber); --status-tint: var(--amber-soft); }
+    .appointment-item.status-accepted { --status-ink: var(--success); --status-tint: var(--teal-soft); }
     .appointment-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
     .appointment-actions button { padding: 6px 7px; font-size: 7px; }
 
@@ -1326,17 +1349,16 @@
 
     .professional-dashboard { width: min(850px, calc(100% - 28px)); }
     [data-professional-panel][hidden] { display: none; }
-    .professional-dashboard-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(135deg, var(--blue-soft), var(--teal-soft)); }
+    .professional-dashboard-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(125deg, var(--teal-soft), var(--purple-soft)); }
     .professional-dashboard-summary strong { display: block; font-size: 13px; }
     .professional-dashboard-summary span { display: block; margin-top: 3px; color: var(--text-soft); font-size: 8px; }
-    .professional-count { display: grid; flex: 0 0 auto; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; background: linear-gradient(135deg, var(--teal), var(--primary)); font-size: 15px; font-weight: 850; box-shadow: var(--shadow-small); }
+    .professional-count { display: grid; flex: 0 0 auto; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; background: var(--green-fill); font-size: 15px; font-weight: 850; box-shadow: var(--shadow-small); }
     .professional-dashboard .auth-tabs { margin-top: 2px; }
     .professional-dashboard .dashboard-panel { margin-top: 0; }
     .dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .dashboard-heading h3 { margin: 0; }
     .professional-session-list { max-height: 440px; }
-    .professional-dashboard .appointment-item.status-pending { border-color: rgba(211, 154, 85, 0.45); background: rgba(255, 191, 92, 0.09); }
-    .professional-dashboard .appointment-item.status-accepted { border-color: rgba(47, 169, 130, 0.35); background: rgba(47, 169, 130, 0.08); }
+    .professional-dashboard .appointment-item { background: linear-gradient(120deg, var(--status-tint, var(--surface-soft)), var(--surface-solid)); }
     .dashboard-grid { display: grid; grid-template-columns: minmax(250px, 0.75fr) minmax(0, 1.25fr); gap: 13px; }
     .dashboard-panel { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-soft); }
     .dashboard-panel h3 { margin: 0 0 10px; font-size: 12px; }
@@ -1371,12 +1393,11 @@
       padding: 15px;
       border: 1px solid var(--border);
       border-radius: 17px;
-      background: var(--surface-soft);
-      box-shadow: 0 7px 20px rgba(37, 73, 91, 0.07);
+      background: linear-gradient(150deg, var(--amber-soft), var(--surface-solid) 70%);
       transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
     }
 
-    .group-card:hover { transform: translateY(-3px); border-color: rgba(77, 183, 170, 0.38); box-shadow: var(--shadow-small); }
+    .group-card:hover { transform: translateY(-3px); border-color: var(--amber); box-shadow: var(--shadow-small); }
     .group-card-head { display: flex; align-items: center; gap: 10px; }
 
     .group-image,
@@ -1390,15 +1411,15 @@
       border-radius: 15px;
       object-fit: cover;
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple));
-      box-shadow: 0 7px 18px rgba(35, 75, 91, 0.15);
+      background: var(--green-fill);
+      box-shadow: var(--shadow-small);
       font-size: 11px;
       font-weight: 850;
     }
 
     .group-name { display: block; font-size: 11px; line-height: 1.3; }
     .group-type { display: block; margin-top: 3px; color: var(--teal); font-size: 8px; font-weight: 800; }
-    .group-badge { align-self: flex-start; margin-top: 10px; padding: 5px 7px; border-radius: 999px; color: var(--primary); background: var(--blue-soft); font-size: 7px; font-weight: 800; }
+    .group-badge { align-self: flex-start; margin-top: 10px; padding: 5px 7px; border-radius: 999px; color: var(--amber); background: var(--amber-soft); font-size: 7px; font-weight: 800; }
     .group-description { flex: 1; margin: 10px 0; color: var(--text-soft); font-size: 9px; line-height: 1.55; }
     .group-details { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
     .group-detail { display: flex; align-items: center; gap: 6px; color: var(--text-soft); font-size: 8px; }
@@ -1415,7 +1436,7 @@
       border: 1px dashed var(--border);
       border-radius: 18px;
       color: var(--text-soft);
-      background: linear-gradient(145deg, var(--teal-soft), var(--purple-soft));
+      background: linear-gradient(145deg, var(--amber-soft), var(--teal-soft));
       text-align: center;
     }
 
@@ -1450,8 +1471,8 @@
     .call-lobby { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
     .call-lobby[hidden], .call-stage[hidden], .incoming-call[hidden] { display: none; }
 
-    .confidentiality-banner { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid rgba(39, 193, 176, 0.3); border-radius: 15px; background: linear-gradient(120deg, var(--teal-soft), var(--blue-soft), var(--purple-soft)); }
-    .confidentiality-icon { display: grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, var(--teal), var(--primary)); box-shadow: 0 8px 18px rgba(45, 137, 165, 0.22); }
+    .confidentiality-banner { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid var(--border); border-radius: 15px; background: var(--teal-soft); }
+    .confidentiality-icon { display: grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #fff; background: var(--green-fill); box-shadow: var(--shadow-small); }
     .confidentiality-icon svg { width: 22px; }
     .confidentiality-banner strong { display: block; font-size: 13px; }
     .confidentiality-banner p { margin: 4px 0 0; color: var(--text-soft); font-size: 10px; line-height: 1.55; }
@@ -1474,16 +1495,16 @@
       height: 54px;
       border-radius: 17px;
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple));
-      box-shadow: 0 10px 25px rgba(57, 111, 143, 0.23);
+      background: var(--brand-fill);
+      box-shadow: var(--shadow-small);
     }
 
     .call-identity-mark svg { width: 27px; }
     .call-identity h3, .call-join h3 { margin: 15px 0 5px; font-size: 16px; letter-spacing: -0.025em; }
     .call-identity > p, .call-join > p { margin: 0; color: var(--text-soft); font-size: 10px; line-height: 1.55; }
     .peer-status { display: flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--text-soft); font-size: 9px; font-weight: 750; }
-    .peer-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #d39a55; }
-    .peer-status.ready .peer-status-dot { background: var(--success); box-shadow: 0 0 0 4px rgba(72, 168, 133, 0.11); }
+    .peer-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    .peer-status.ready .peer-status-dot { background: var(--success); }
     .peer-status.error .peer-status-dot { background: var(--danger); }
 
     .call-security { margin-top: auto; padding: 13px; }
@@ -1495,15 +1516,15 @@
     .mode-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 18px 0 14px; padding: 4px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-solid); }
     .mode-option { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px; border: 0; border-radius: 9px; color: var(--text-soft); background: transparent; cursor: pointer; font-size: 9px; font-weight: 800; }
     .mode-option svg { width: 15px; }
-    .mode-option.active { color: #fff; background: linear-gradient(135deg, var(--teal), var(--primary)); box-shadow: 0 6px 16px rgba(57, 111, 143, 0.2); }
+    .mode-option.active { color: #fff; background: var(--green-fill); }
 
-    .call-account-strip { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 13px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--blue-soft); }
+    .call-account-strip { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 13px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--rose-soft); }
     .call-account-strip strong { display: block; font-size: 8px; }
     .call-account-strip span { display: block; margin-top: 2px; color: var(--text-soft); font-size: 7px; }
     .call-account-strip .card-button { flex: 0 0 auto; padding: 7px 9px; font-size: 8px; }
     .call-connect-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 14px; }
     .call-connect-tab { padding: 8px 6px; border: 1px solid var(--border); border-radius: 9px; color: var(--text-soft); background: var(--surface-solid); cursor: pointer; font-size: 8px; font-weight: 850; }
-    .call-connect-tab.active { color: var(--primary); border-color: var(--primary); background: var(--blue-soft); }
+    .call-connect-tab.active { color: #fff; border-color: transparent; background: var(--action-fill); }
     .call-connect-panel[hidden] { display: none; }
     .call-connect-panel { min-height: 164px; padding: 13px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-solid); }
     .call-connect-panel h4 { margin: 0; font-size: 11px; }
@@ -1513,7 +1534,7 @@
 
     .match-status { display: flex; align-items: center; gap: 7px; min-height: 18px; margin-top: 9px; color: var(--text-soft); font-size: 8px; font-weight: 700; }
     .match-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-    .match-status.searching .match-status-dot { background: #d39a55; animation: match-blink 1.1s ease-in-out infinite; }
+    .match-status.searching .match-status-dot { background: var(--amber); animation: match-blink 1.1s ease-in-out infinite; }
     .match-status.ready .match-status-dot { background: var(--success); }
     .match-status.error .match-status-dot { background: var(--danger); }
     .match-actions { display: flex; gap: 6px; }
@@ -1524,7 +1545,7 @@
     .schedule-fields .call-primary { width: auto; min-width: 105px; margin: 0; }
     .booking-list { display: grid; gap: 6px; max-height: 150px; margin-top: 10px; overflow-y: auto; }
     .booking-empty { padding: 10px; border-radius: 9px; color: var(--muted); background: var(--surface-soft); font-size: 8px; text-align: center; }
-    .pairing-summary { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text-soft); background: linear-gradient(120deg, var(--teal-soft), var(--blue-soft)); font-size: 8px; font-weight: 800; }
+    .pairing-summary { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; color: var(--text-soft); background: var(--teal-soft); font-size: 8px; font-weight: 800; }
     .booking-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
     .booking-item.deep-linked { border-color: var(--purple); box-shadow: 0 0 0 4px var(--purple-soft), var(--shadow-small); animation: message-in 320ms ease both; }
     .booking-item strong { display: block; font-size: 9px; }
@@ -1532,22 +1553,19 @@
     .booking-actions { display: flex; gap: 4px; }
     .booking-actions button { padding: 6px 7px; font-size: 7px; }
     .booking-pair-state { display: inline-flex !important; align-items: center; width: fit-content; padding: 4px 7px; border-radius: 999px; font-weight: 850; }
-    .booking-pair-state::before { width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; content: ""; }
-    .booking-pair-state.matched { color: #237b5f; background: rgba(47, 169, 130, 0.13); }
-    .booking-pair-state.matched::before { background: var(--success); box-shadow: 0 0 0 3px rgba(47, 169, 130, 0.12); }
-    .booking-pair-state.waiting { color: #a66c13; background: rgba(243, 184, 76, 0.16); }
-    .booking-pair-state.waiting::before { background: var(--sun); }
-    [data-theme="dark"] .booking-pair-state.matched { color: var(--success); }
-    [data-theme="dark"] .booking-pair-state.waiting { color: var(--sun); }
+    .booking-pair-state::before { width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: currentColor; content: ""; }
+    .booking-pair-state.matched { color: var(--success); background: var(--teal-soft); }
+    .booking-pair-state.waiting { color: var(--amber); background: var(--amber-soft); }
     .backend-note { margin-top: 8px; color: var(--muted); font-size: 7px; line-height: 1.45; }
-    .selection-instruction { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 10px 11px; border: 1px solid rgba(137, 110, 226, 0.28); border-radius: 11px; background: linear-gradient(120deg, var(--purple-soft), var(--blue-soft)); }
+    .selection-instruction { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 10px 11px; border: 1px solid var(--border); border-radius: 11px; background: var(--amber-soft); }
     .selection-instruction strong { font-size: 10px; }
-    .selection-instruction span { flex: 0 0 auto; padding: 4px 7px; border-radius: 999px; color: #fff; background: var(--purple); font-size: 9px; font-weight: 850; }
+    .selection-instruction span { flex: 0 0 auto; padding: 4px 7px; border-radius: 999px; color: #fff; background: var(--action-fill); font-size: 9px; font-weight: 850; }
     .available-timeframes { display: flex; flex-wrap: wrap; gap: 5px; max-height: 112px; margin: 9px 0; padding: 8px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
     .available-timeframes > span { color: var(--muted); font-size: 9px; }
     .timeframe-option { padding: 7px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--primary-dark); background: var(--surface-solid); cursor: pointer; font-size: 10px; font-weight: 800; }
-    .timeframe-option:hover, .timeframe-option.selected { color: #fff; border-color: var(--primary); background: linear-gradient(120deg, var(--teal), var(--primary), var(--purple)); }
-    .slot-availability { min-height: 27px; padding: 7px 9px; border-radius: 9px; color: var(--text-soft); background: var(--blue-soft); font-size: 9px; font-weight: 750; }
+    .timeframe-option:hover { border-color: var(--primary); }
+    .timeframe-option.selected { color: #fff; border-color: var(--primary); background: var(--action-fill); }
+    .slot-availability { min-height: 27px; padding: 7px 9px; border-radius: 9px; color: var(--text-soft); background: var(--purple-soft); font-size: 9px; font-weight: 750; }
     .slot-availability.full { color: var(--danger); background: var(--danger-soft); }
     .call-therapist-list { display: grid; gap: 6px; max-height: 180px; margin-bottom: 9px; overflow-y: auto; }
     .call-therapist-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-soft); }
@@ -1577,8 +1595,8 @@
       border: 0;
       border-radius: 12px;
       color: #fff;
-      background: linear-gradient(135deg, var(--teal), var(--primary-dark));
-      box-shadow: 0 9px 22px rgba(57, 111, 143, 0.22);
+      background: var(--green-fill);
+      box-shadow: var(--shadow-small);
       cursor: pointer;
       font-size: 10px;
       font-weight: 850;
@@ -1590,9 +1608,9 @@
     .call-error { min-height: 14px; margin: 9px 0 0; color: var(--danger); font-size: 8px; font-weight: 700; }
 
     .call-stage { position: relative; }
-    .video-grid { position: relative; min-height: 470px; overflow: hidden; border-radius: 19px; background: #071013; }
-    .remote-video { width: 100%; height: 470px; object-fit: cover; background: #071013; }
-    .local-video { position: absolute; z-index: 2; top: 14px; right: 14px; width: min(26%, 200px); aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.65); border-radius: 13px; background: #13262d; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transform: scaleX(-1); }
+    .video-grid { position: relative; min-height: 470px; overflow: hidden; border-radius: 19px; background: #1c181f; }
+    .remote-video { width: 100%; height: 470px; object-fit: cover; background: #1c181f; }
+    .local-video { position: absolute; z-index: 2; top: 14px; right: 14px; width: min(26%, 200px); aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.65); border-radius: 13px; background: #2b2530; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transform: scaleX(-1); }
 
     .call-waiting {
       position: absolute;
@@ -1600,14 +1618,15 @@
       inset: 0;
       display: grid;
       place-items: center;
-      color: rgba(255, 255, 255, 0.84);
+      color: #fffaf3;
+      background: linear-gradient(155deg, #293c33, #30243d 80%);
       text-align: center;
     }
 
-    .call-waiting-icon { display: grid; place-items: center; width: 82px; height: 82px; margin: 0 auto 13px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple)); animation: call-pulse 1.8s ease-in-out infinite; }
+    .call-waiting-icon { display: grid; place-items: center; width: 82px; height: 82px; margin: 0 auto 13px; border-radius: 50%; background: var(--brand-fill); animation: call-pulse 1.8s ease-in-out infinite; }
     .call-waiting-icon svg { width: 36px; }
     .call-waiting strong { display: block; font-size: 14px; }
-    .call-waiting span { display: block; margin-top: 5px; color: rgba(255, 255, 255, 0.58); font-size: 9px; }
+    .call-waiting span { display: block; margin-top: 5px; color: rgba(255, 250, 243, 0.78); font-size: 9px; }
     .waiting-quote { max-width: 480px; margin: 18px auto 0; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 15px; color: rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.09); font-size: 13px; font-style: italic; line-height: 1.55; animation: quote-fade 500ms ease both; }
     .waiting-quote[hidden] { display: none; }
     .call-stage.has-remote .call-waiting { display: none; }
@@ -1615,7 +1634,7 @@
     .call-stage.audio-only .call-waiting { display: grid; }
     .call-stage.audio-only.has-remote .call-waiting strong::after { content: "Connected"; font-size: 0; }
 
-    .call-overlay-info { position: absolute; z-index: 3; top: 15px; left: 15px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 11px; color: #fff; background: rgba(4, 14, 18, 0.64); backdrop-filter: blur(10px); }
+    .call-overlay-info { position: absolute; z-index: 3; top: 15px; left: 15px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 11px; color: #fff; background: rgba(24, 17, 26, 0.76); backdrop-filter: blur(10px); }
     .call-overlay-info strong { display: block; font-size: 9px; }
     .call-overlay-info span { display: block; margin-top: 2px; color: rgba(255, 255, 255, 0.65); font-size: 8px; }
 
@@ -1623,20 +1642,20 @@
     .call-control { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%; color: #fff; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); cursor: pointer; }
     .call-control:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.22); }
     .call-control.off { background: rgba(202, 78, 91, 0.72); }
-    .call-control.end { background: #c74755; border-color: transparent; }
+    .call-control.end { background: #ac334d; border-color: transparent; }
     .call-control svg { width: 19px; }
 
-    .incoming-call { position: absolute; z-index: 8; inset: 0; display: grid; place-items: center; padding: 20px; border-radius: 18px; background: rgba(7, 20, 25, 0.82); backdrop-filter: blur(16px); }
-    .incoming-card { width: min(390px, 100%); padding: 26px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; color: #fff; background: linear-gradient(145deg, rgba(77, 183, 170, 0.25), rgba(129, 117, 199, 0.25)); box-shadow: var(--shadow); text-align: center; }
-    .incoming-avatar { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--primary), var(--purple)); animation: call-pulse 1.8s ease-in-out infinite; }
+    .incoming-call { position: absolute; z-index: 8; inset: 0; display: grid; place-items: center; padding: 20px; border-radius: 18px; background: rgba(28, 22, 32, 0.88); backdrop-filter: blur(16px); }
+    .incoming-card { width: min(390px, 100%); padding: 26px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; color: #fff; background: linear-gradient(145deg, #32493e, #4c354c); box-shadow: var(--shadow); text-align: center; }
+    .incoming-avatar { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: var(--brand-fill); animation: call-pulse 1.8s ease-in-out infinite; }
     .incoming-avatar svg { width: 31px; }
     .incoming-card h3 { margin: 0; font-size: 17px; }
     .incoming-card p { margin: 7px 0 0; color: rgba(255, 255, 255, 0.7); font-size: 9px; line-height: 1.5; }
     .incoming-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 18px; }
 
     @keyframes call-pulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(87, 171, 177, 0.22); }
-      50% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(87, 171, 177, 0); }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(165, 217, 190, 0.22); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(165, 217, 190, 0); }
     }
 
     @keyframes quote-fade {
@@ -1654,7 +1673,7 @@
       border: 1px solid var(--border);
       border-radius: 11px;
       color: var(--text);
-      background: var(--surface-solid);
+      background: linear-gradient(130deg, var(--surface-solid), var(--teal-soft));
       box-shadow: var(--shadow-small);
       font-size: 10px;
       font-weight: 700;
@@ -1666,15 +1685,6 @@
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Bright coastal theme applied consistently across Tuliva. */
-    .app-shell {
-      position: relative;
-      border-color: rgba(72, 143, 205, 0.22);
-      background: linear-gradient(145deg, var(--surface), rgba(255, 255, 255, 0.64));
-    }
-
-    [data-theme="dark"] .app-shell { background: linear-gradient(145deg, var(--surface), rgba(36, 25, 66, 0.76)); }
-
     .app-shell::before {
       position: absolute;
       z-index: 15;
@@ -1683,164 +1693,35 @@
       left: 0;
       height: 4px;
       border-radius: 30px 30px 0 0;
-      background: linear-gradient(90deg, var(--teal), var(--aqua), var(--primary), var(--purple), var(--coral), var(--sun));
+      background: linear-gradient(90deg, var(--teal), var(--purple), var(--coral), var(--sun));
       content: "";
       pointer-events: none;
     }
 
-    .side-panel {
-      background:
-        radial-gradient(circle at 15% 9%, var(--teal-soft), transparent 28%),
-        linear-gradient(180deg, var(--surface-solid), var(--blue-soft) 58%, var(--purple-soft));
-    }
-
     .brand-copy strong,
-    .entry-brand strong {
-      color: transparent;
-      background: linear-gradient(100deg, var(--teal), var(--primary), var(--purple));
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
+    .entry-brand strong { color: var(--primary); }
 
-    .section-label { color: var(--primary); }
-    .tool-button { color: var(--text-soft); }
-    .tool-button:hover { color: var(--primary-dark); background: linear-gradient(110deg, var(--teal-soft), var(--blue-soft)); }
-    .tool-button svg { color: var(--purple); }
+    #peerCallButton, #mobilePeerCallButton { --connection-ink: var(--teal); --connection-tint: var(--teal-soft); }
+    #supportGroupsButton, #mobileSupportGroupsButton { --connection-ink: var(--amber); --connection-tint: var(--amber-soft); }
+    [data-open-ksusa] { --connection-ink: var(--rose); --connection-tint: var(--rose-soft); }
 
-    .new-chat,
-    .primary-button,
-    .send-button,
-    .call-primary,
-    .card-button:not(.secondary):not(.danger) {
-      color: #fff;
-      background: linear-gradient(125deg, var(--teal), var(--primary), var(--purple));
-      background-size: 180% 180%;
-      box-shadow: 0 9px 23px rgba(67, 126, 191, 0.25);
-    }
+    .chip:nth-child(1) { --chip-ink: var(--teal); --chip-tint: var(--teal-soft); }
+    .chip:nth-child(2) { --chip-ink: var(--primary); --chip-tint: var(--purple-soft); }
+    .chip:nth-child(3) { --chip-ink: var(--amber); --chip-tint: var(--amber-soft); }
+    .chip:nth-child(4) { --chip-ink: var(--sky); --chip-tint: var(--sky-soft); }
+    .chip:nth-child(5) { --chip-ink: var(--rose); --chip-tint: var(--rose-soft); }
 
-    .card-button.secondary { color: var(--primary-dark); border-color: rgba(55, 143, 209, 0.24); background: linear-gradient(135deg, var(--surface-solid), var(--blue-soft)); }
-    [data-theme="dark"] .card-button.secondary { color: var(--primary); }
+    .breathing-card { --card-tint: var(--teal-soft); --card-ink: var(--teal); }
+    .grounding-card { --card-tint: var(--amber-soft); --card-ink: var(--amber); }
+    .affirmation-card, .support-card { --card-tint: var(--rose-soft); --card-ink: var(--rose); }
 
-    .mood-card {
-      border-color: rgba(66, 173, 183, 0.28);
-      background: linear-gradient(145deg, rgba(65, 218, 201, 0.2), rgba(86, 156, 226, 0.16), rgba(151, 111, 229, 0.17));
-    }
-
-    .mood-option { background: rgba(255, 255, 255, 0.52); }
-    [data-theme="dark"] .mood-option { background: rgba(255, 255, 255, 0.08); }
-    .mood-option.selected { border-color: var(--purple); box-shadow: 0 0 0 4px var(--purple-soft); }
-
-    .resource-group { border-color: rgba(77, 150, 203, 0.2); background: linear-gradient(135deg, var(--surface-soft), var(--purple-soft)); }
-
-    .topbar {
-      background:
-        radial-gradient(circle at 10% 0%, var(--teal-soft), transparent 35%),
-        linear-gradient(100deg, rgba(255, 255, 255, 0.58), var(--blue-soft), var(--purple-soft));
-    }
-
-    [data-theme="dark"] .topbar { background: linear-gradient(100deg, rgba(19, 50, 63, 0.82), var(--blue-soft), var(--purple-soft)); }
-
-    .find-therapist-button {
-      color: var(--primary-dark);
-      border-color: rgba(57, 143, 209, 0.26);
-      background: linear-gradient(130deg, var(--teal-soft), var(--blue-soft), var(--purple-soft));
-    }
-
-    .icon-button { border-color: rgba(70, 147, 197, 0.2); background: linear-gradient(145deg, var(--surface-solid), var(--blue-soft)); }
-
-    .messages {
-      background:
-        radial-gradient(circle at 92% 12%, var(--purple-soft), transparent 25%),
-        radial-gradient(circle at 4% 88%, var(--teal-soft), transparent 23%);
-    }
-
-    .message-row.bot .bubble:not(.welcome-bubble) {
-      border-color: rgba(70, 148, 204, 0.2);
-      background: linear-gradient(145deg, var(--surface-solid), var(--blue-soft));
-    }
-
-    .message-row.user .bubble {
-      color: #fff;
-      background: linear-gradient(135deg, var(--primary), var(--purple));
-      box-shadow: 0 10px 24px rgba(88, 91, 190, 0.24);
-    }
-
-    .welcome-bubble { background: linear-gradient(145deg, var(--surface-solid), var(--teal-soft), var(--purple-soft)); }
-
-    .composer-area { background: linear-gradient(to top, var(--surface-solid) 66%, rgba(255, 255, 255, 0)); }
-    [data-theme="dark"] .composer-area { background: linear-gradient(to top, var(--surface-solid) 66%, rgba(8, 26, 36, 0)); }
-    .composer { border-color: rgba(54, 154, 193, 0.24); background: linear-gradient(135deg, var(--surface-solid), rgba(235, 250, 255, 0.94)); }
-    [data-theme="dark"] .composer { background: linear-gradient(135deg, var(--surface-solid), var(--surface-soft)); }
-
-    .chip:nth-child(5n + 1) { color: #1d8176; background: var(--teal-soft); }
-    .chip:nth-child(5n + 2) { color: #2877ad; background: var(--blue-soft); }
-    .chip:nth-child(5n + 3) { color: #7359bf; background: var(--purple-soft); }
-    .chip:nth-child(5n + 4) { color: #c04f6b; background: rgba(243, 111, 137, 0.13); }
-    .chip:nth-child(5n + 5) { color: #a56e13; background: rgba(243, 184, 76, 0.16); }
-    [data-theme="dark"] .chip { color: var(--text); }
-
-    .interactive-card,
-    .therapist-card,
-    .group-card,
-    .dashboard-panel,
-    .call-identity,
-    .call-join,
-    .call-security {
-      border-color: rgba(69, 150, 202, 0.2);
-      background: linear-gradient(145deg, var(--surface-solid), var(--blue-soft));
-    }
-
-    .card-head {
-      background: linear-gradient(110deg, var(--teal-soft), var(--blue-soft), var(--purple-soft));
-    }
-
-    .therapist-card:hover,
-    .group-card:hover { border-color: var(--aqua); box-shadow: 0 16px 34px rgba(71, 130, 185, 0.18); }
-
-    dialog {
-      border-color: rgba(71, 146, 201, 0.28);
-      background: linear-gradient(145deg, var(--surface-solid), var(--surface-soft));
-    }
-
-    dialog::backdrop { background: rgba(31, 51, 83, 0.52); }
-    .modal-head { background: linear-gradient(105deg, var(--teal-soft), var(--blue-soft), var(--purple-soft)); }
-
-    .mode-selector,
-    .support-tabs,
-    .auth-tabs { border-color: rgba(62, 151, 197, 0.23); background: linear-gradient(135deg, var(--surface-solid), var(--blue-soft)); }
-
-    .mode-option.active,
-    .support-tab.active,
-    .auth-tab.active,
-    .call-connect-tab.active {
-      color: #fff;
-      border-color: transparent;
-      background: linear-gradient(120deg, var(--teal), var(--primary), var(--purple));
-      box-shadow: 0 7px 18px rgba(78, 113, 198, 0.24);
-    }
-
-    .call-connect-panel,
-    .account-summary,
-    .appointment-item,
-    .slot-item,
-    .booking-item {
-      border-color: rgba(68, 148, 199, 0.2);
-      background: linear-gradient(145deg, var(--surface-solid), var(--blue-soft));
-    }
-
-    .professional-dashboard-summary {
-      border-color: rgba(67, 162, 190, 0.27);
-      background: linear-gradient(120deg, var(--teal-soft), var(--blue-soft), var(--purple-soft), rgba(243, 111, 137, 0.1));
-    }
+    .call-dialog, .professional-dashboard { --dialog-tint: var(--teal-soft); }
+    #supportGroupsDialog, .privacy-policy-dialog { --dialog-tint: var(--amber-soft); }
+    #ksusaDialog, .booking-dialog { --dialog-tint: var(--rose-soft); }
 
     input,
     textarea,
     select { accent-color: var(--purple); }
-
-    .call-field input,
-    .call-field select { border-color: rgba(64, 148, 194, 0.24); background: linear-gradient(135deg, var(--surface-solid), var(--blue-soft)); }
-
-    .toast { border-color: rgba(54, 159, 179, 0.25); background: linear-gradient(120deg, var(--surface-solid), var(--teal-soft), var(--purple-soft)); }
 
     .card-button { min-height: 38px; font-size: 12px !important; line-height: 1.25; }
     .call-primary, .primary-button, .new-chat { font-size: 13px; }
@@ -1875,10 +1756,10 @@
       .entry-orbit, .entry-mark { display: none; }
       .app-shell { grid-template-columns: 1fr; width: 100%; height: 100vh; height: 100dvh; min-height: 0; margin: 0; border: 0; border-radius: 0; }
       .main { width: 100%; max-width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
-      .side-panel { position: fixed; z-index: 12; inset: 0 auto 0 0; width: min(310px, 88vw); border-right: 1px solid var(--border); background: var(--surface-solid); box-shadow: var(--shadow); transform: translateX(-105%); transition: transform 230ms ease; }
+      .side-panel { position: fixed; z-index: 12; inset: 0 auto 0 0; width: min(310px, 88vw); border-right: 1px solid var(--border); box-shadow: var(--shadow); transform: translateX(-105%); transition: transform 230ms ease; }
       .side-panel.open { transform: translateX(0); }
       .panel-close, .mobile-panel-button { display: grid !important; }
-      .panel-backdrop { position: fixed; z-index: 11; inset: 0; display: block; background: rgba(6, 18, 22, 0.45); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+      .panel-backdrop { position: fixed; z-index: 11; inset: 0; display: block; background: var(--overlay); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
       .panel-backdrop.show { opacity: 1; pointer-events: auto; }
       .topbar { min-height: 67px; padding: 10px 13px; }
       .topbar, .messages, .composer-area { width: 100%; max-width: 100vw; }
@@ -2071,7 +1952,7 @@
         <nav class="tool-nav" aria-label="Connection features">
           <button class="tool-button" id="mobilePeerCallButton" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/><path d="m15 13 5-3v9l-5-3v-3Z"/><circle cx="11" cy="17" r="4"/></svg>
-            Peer and therapist calls
+            Peer calls and counselling
           </button>
           <button class="tool-button" id="mobileSupportGroupsButton" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M13.5 17.5a4.5 4.5 0 0 1 8 1.5"/></svg>
@@ -2079,7 +1960,7 @@
           </button>
           <button class="tool-button" id="mobileFindTherapistButton" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M17 8v6M14 11h6"/></svg>
-            Find a therapist
+            Find a peer counsellor
           </button>
           <button class="tool-button" type="button" data-open-ksusa aria-haspopup="dialog" aria-controls="ksusaDialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 15 6-6m-2-2 2-2a4.2 4.2 0 0 1 6 6l-3 3a4.2 4.2 0 0 1-6 0m-1 3-2 2a4.2 4.2 0 0 1-6-6l3-3a4.2 4.2 0 0 1 6 0" stroke-linecap="round"/></svg>
@@ -2182,9 +2063,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M13.5 17.5a4.5 4.5 0 0 1 8 1.5" stroke-linecap="round"/></svg>
             <span>Support Groups</span>
           </button>
-          <button class="find-therapist-button" id="findTherapistButton" type="button" aria-label="Find a therapist" title="Find Therapist">
+          <button class="find-therapist-button" id="findTherapistButton" type="button" aria-label="Find a peer counsellor" title="Find a peer counsellor">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M17 8v6M14 11h6" stroke-linecap="round"/></svg>
-            <span>Find Therapist</span>
+            <span>Find a peer counsellor</span>
           </button>
           <button class="find-therapist-button" id="ksusaButton" type="button" data-open-ksusa aria-haspopup="dialog" aria-controls="ksusaDialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 15 6-6m-2-2 2-2a4.2 4.2 0 0 1 6 6l-3 3a4.2 4.2 0 0 1-6 0m-1 3-2 2a4.2 4.2 0 0 1-6-6l3-3a4.2 4.2 0 0 1 6 0" stroke-linecap="round"/></svg>
@@ -2238,7 +2119,7 @@
 
       <section class="privacy-section">
         <h3>Accounts and bookings</h3>
-        <p>Tuliva stores account details and session times to arrange calls. Your therapist can see the name you use for an appointment. Tuliva does not show that name to your matched peer.</p>
+        <p>Tuliva stores account details and session times to arrange calls. Your peer counsellor can see the name you use for an appointment. Tuliva does not show that name to your matched peer.</p>
       </section>
 
       <section class="privacy-section">
@@ -2250,7 +2131,7 @@
 
   <dialog class="call-dialog" id="peerCallDialog" aria-labelledby="peerCallTitle">
     <div class="modal-head">
-      <h2 id="peerCallTitle">Scheduled Calls<span>Book a peer conversation or a therapist session</span></h2>
+      <h2 id="peerCallTitle">Scheduled Calls<span>Schedule an anonymous peer call or a session with a peer counsellor</span></h2>
       <button class="icon-button" id="peerCallClose" type="button" aria-label="Close peer call center">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
       </button>
@@ -2264,9 +2145,9 @@
 
         <section class="call-join">
           <h3>Connect to another person</h3>
-          <p>Choose the call type, then schedule a peer conversation or book a therapist.</p>
+          <p>Choose audio or video, then schedule a peer call or book a peer counsellor.</p>
           <div class="call-account-strip">
-            <div><strong id="callAccountTitle">Scheduling requires email sign in</strong><span id="callAccountText">Sign in to schedule a peer or therapist session.</span></div>
+            <div><strong id="callAccountTitle">Scheduling requires email sign in</strong><span id="callAccountText">Sign in to schedule a peer call or book a peer counsellor.</span></div>
             <button class="card-button" id="callAccountButton" type="button">Sign in</button>
           </div>
           <div class="mode-selector" role="radiogroup" aria-label="Call type">
@@ -2281,7 +2162,7 @@
 
           <div class="call-connect-tabs" role="tablist" aria-label="Connection method">
             <button class="call-connect-tab active" type="button" role="tab" aria-selected="true" data-call-tab="schedule">Peer schedule</button>
-            <button class="call-connect-tab" type="button" role="tab" aria-selected="false" data-call-tab="therapist">Therapist</button>
+            <button class="call-connect-tab" type="button" role="tab" aria-selected="false" data-call-tab="therapist">Peer counsellor</button>
           </div>
 
           <div id="onlineMatchPanel" data-call-panel="match" hidden aria-hidden="true">
@@ -2309,10 +2190,10 @@
           </div>
 
           <div class="call-connect-panel" id="therapistCallPanel" data-call-panel="therapist" hidden>
-            <h4>Book a therapist</h4>
-            <p>Choose a verified professional and one of their published appointment times.</p>
-            <div class="call-therapist-list" id="callTherapistList"><div class="booking-empty">No verified therapists are available yet.</div></div>
-            <button class="card-button secondary" id="browseTherapistsFromCall" type="button">Open therapist directory</button>
+            <h4>Book a peer counsellor</h4>
+            <p>Choose a peer counsellor to see their available appointment times.</p>
+            <div class="call-therapist-list" id="callTherapistList"><div class="booking-empty">No peer counsellors are available yet.</div></div>
+            <button class="card-button secondary" id="browseTherapistsFromCall" type="button">Open peer counsellor directory</button>
           </div>
 
           <p class="call-error" id="callError" role="alert"></p>
@@ -2366,7 +2247,7 @@
         </form>
         <div class="auth-panel" id="otpVerificationPanel" hidden>
           <form class="auth-form" id="otpVerifyForm">
-            <div class="call-field"><label for="otpCode">One-time code</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" pattern="[0-9]{6,8}" placeholder="00000000" required></div>
+            <div class="call-field"><label for="otpCode">One-time code</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" pattern="[0-9]{6,8}" placeholder="000000" required></div>
             <button class="call-primary" type="submit">Verify and sign in</button>
             <button class="auth-secondary" id="resendOtpButton" type="button">Send another code</button>
             <button class="auth-secondary" id="changeOtpEmailButton" type="button">Use a different email</button>
@@ -2397,17 +2278,17 @@
 
   <dialog class="booking-dialog" id="professionalBookingDialog" aria-labelledby="professionalBookingTitle">
     <div class="modal-head">
-      <h2 id="professionalBookingTitle">Book a professional session</h2>
-      <button class="icon-button" id="professionalBookingClose" type="button" aria-label="Close professional booking">
+      <h2 id="professionalBookingTitle">Book a peer counselling session</h2>
+      <button class="icon-button" id="professionalBookingClose" type="button" aria-label="Close peer counselling booking">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
       </button>
     </div>
     <div class="modal-body">
       <div class="account-summary">
         <div class="account-avatar" id="bookingProfessionalInitials">P</div>
-        <div><strong id="bookingProfessionalName">Professional</strong><span id="bookingProfessionalSpecialty">Mental wellness</span></div>
+        <div><strong id="bookingProfessionalName">Peer counsellor</strong><span id="bookingProfessionalSpecialty">Mental wellness</span></div>
       </div>
-      <div class="call-field" id="bookingPatientNameSection"><label for="bookingPatientName">Your name for the therapist</label><input id="bookingPatientName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name before booking"></div>
+      <div class="call-field" id="bookingPatientNameSection"><label for="bookingPatientName">Your name for the peer counsellor</label><input id="bookingPatientName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name before booking"></div>
       <p class="auth-message" id="professionalBookingMessage">Choose an available appointment time.</p>
       <div class="slot-list" id="professionalSlotList"><div class="booking-empty">Loading available times...</div></div>
     </div>
@@ -2415,10 +2296,10 @@
 
   <dialog class="professional-dashboard" id="professionalDashboardDialog" aria-labelledby="professionalDashboardTitle">
     <div class="modal-head">
-      <h2 id="professionalDashboardTitle">Professional Dashboard</h2>
+      <h2 id="professionalDashboardTitle">Peer counsellor dashboard</h2>
       <div class="modal-head-actions">
         <button class="card-button secondary" id="professionalSignOutButton" type="button">Sign out</button>
-        <button class="icon-button" id="professionalDashboardClose" type="button" aria-label="Close professional dashboard">
+        <button class="icon-button" id="professionalDashboardClose" type="button" aria-label="Close peer counsellor dashboard">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -2428,7 +2309,7 @@
         <div><strong>Booked sessions</strong><span>Review, accept, decline, or join assigned appointments.</span></div>
         <div class="professional-count" id="professionalBookingCount">0</div>
       </div>
-      <div class="auth-tabs" role="tablist" aria-label="Professional dashboard section">
+      <div class="auth-tabs" role="tablist" aria-label="Peer counsellor dashboard section">
         <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-professional-tab="sessions">Booked Sessions</button>
         <button class="auth-tab" type="button" role="tab" aria-selected="false" data-professional-tab="availability">Availability</button>
       </div>
@@ -2451,8 +2332,8 @@
 
   <dialog class="directory-dialog" id="therapistDialog" aria-labelledby="therapistDirectoryTitle">
     <div class="modal-head">
-      <h2 id="therapistDirectoryTitle">Therapist Directory<span>Meet the therapists and check booking availability</span></h2>
-      <button class="icon-button" id="therapistClose" type="button" aria-label="Close therapist directory">
+      <h2 id="therapistDirectoryTitle">Peer counsellor directory<span>Meet the peer counsellors and see who is taking bookings</span></h2>
+      <button class="icon-button" id="therapistClose" type="button" aria-label="Close peer counsellor directory">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -2476,8 +2357,8 @@
 
   <dialog id="therapistProfileDialog" aria-labelledby="therapistProfileTitle">
     <div class="modal-head">
-      <h2 id="therapistProfileTitle">Therapist profile</h2>
-      <button class="icon-button" id="therapistProfileClose" type="button" aria-label="Close therapist profile">
+      <h2 id="therapistProfileTitle">Peer counsellor profile</h2>
+      <button class="icon-button" id="therapistProfileClose" type="button" aria-label="Close peer counsellor profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -2553,7 +2434,7 @@
         id: 'eugene-gwaya-pending',
         name: 'Eugene Gwaya',
         image: './photo_6050748084523831546_x.jpg',
-        specialty: 'Therapist',
+        specialty: 'Peer counsellor',
         categories: ['Counselling'],
         experience: '',
         rating: '',
@@ -2568,10 +2449,12 @@
       {
         id: 'ifrah-moge-aden',
         name: 'Ifrah Moge Aden',
-        specialty: 'Therapist',
+        specialty: 'Peer counsellor',
         categories: [],
         languages: [],
         image: './photo_5794343918546654169_x.jpg',
+        phone: '+254721635978',
+        bio: 'Ifrah is a medicine and surgery student who offers peer counselling on Tuliva.',
         availability: 'Booking not yet available'
       }
     ];
@@ -2756,11 +2639,11 @@
     if (!Array.isArray(moodEntries)) moodEntries = [];
 
     const moodDefinitions = {
-      happy: { emoji: '😊', label: 'Happy', value: 5, color: '#4caf8d' },
-      neutral: { emoji: '😐', label: 'Neutral', value: 3, color: '#6b9fbd' },
-      low: { emoji: '😔', label: 'Low', value: 2, color: '#8d82c8' },
-      anxious: { emoji: '😰', label: 'Anxious', value: 1, color: '#d09a59' },
-      angry: { emoji: '😡', label: 'Angry', value: 1, color: '#c96270' }
+      happy: { emoji: '😊', label: 'Happy', value: 5, color: 'var(--teal)' },
+      neutral: { emoji: '😐', label: 'Neutral', value: 3, color: 'var(--sky)' },
+      low: { emoji: '😔', label: 'Low', value: 2, color: 'var(--purple)' },
+      anxious: { emoji: '😰', label: 'Anxious', value: 1, color: 'var(--amber)' },
+      angry: { emoji: '😡', label: 'Angry', value: 1, color: 'var(--rose)' }
     };
 
     const affirmations = [
@@ -2922,7 +2805,7 @@
           <a class="hotline" href="tel:116123"><span>UK &amp; ROI · Samaritans</span><strong>Call 116 123</strong></a>
         </div>
         <div class="card-actions">
-          <button class="card-button ${danger ? 'danger' : ''}" type="button" data-action="open-therapist-directory">Find a therapist</button>
+          <button class="card-button ${danger ? 'danger' : ''}" type="button" data-action="open-therapist-directory">Find a peer counsellor</button>
         </div>`;
     }
 
@@ -2954,18 +2837,18 @@
         </div>
         <div class="card-body">
           <p class="crisis-copy">You do not need to carry everything alone. Choose the option that fits your location, or ask someone you trust to stay with you while you make contact.</p>
-          <div class="support-tabs" role="tablist" aria-label="Professional support options">
-            <button class="support-tab active" type="button" role="tab" aria-selected="true" data-action="support-tab" data-target="psychologist">Connect to psychologist</button>
+          <div class="support-tabs" role="tablist" aria-label="Support options">
+            <button class="support-tab active" type="button" role="tab" aria-selected="true" data-action="support-tab" data-target="psychologist">Connect with a peer counsellor</button>
             <button class="support-tab" type="button" role="tab" aria-selected="false" data-action="support-tab" data-target="support-lines">Support lines</button>
           </div>
           <div class="support-panel" role="tabpanel" data-panel="psychologist">
             <div class="psychologist-options">
               <button class="psychologist-option" type="button" data-action="open-therapist-directory">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                <span><strong>Nearby psychologist</strong><span>View available Tuliva therapists</span></span>
+                <span><strong>Find a peer counsellor</strong><span>Browse the Tuliva directory</span></span>
               </button>
             </div>
-            <p class="professional-note">The directory shows which therapists are accepting bookings.</p>
+            <p class="professional-note">The directory shows which peer counsellors are accepting bookings.</p>
           </div>
           <div class="support-panel" role="tabpanel" data-panel="support-lines" hidden>
             ${hotlineMarkup(false)}
@@ -3054,14 +2937,14 @@
           <span class="availability-badge ${availabilityClass(therapist)}">${escapeHTML(therapist.availability)}</span>
         </div>
         <div class="profile-detail-grid">
-          <div class="profile-detail"><span>Profile</span><strong>${therapist.backend || therapist.verified ? 'Verified professional' : 'Professional profile'}</strong></div>
+          <div class="profile-detail"><span>Profile</span><strong>${therapist.backend || therapist.verified ? 'Verified peer counsellor' : 'Peer counsellor'}</strong></div>
           <div class="profile-detail"><span>Location</span><strong>${escapeHTML(therapist.location || 'Not listed')}</strong></div>
           <div class="profile-detail"><span>Languages</span><strong>${escapeHTML(therapist.languages.join(', ') || 'Not listed')}</strong></div>
         </div>
         ${therapist.bio ? `<p class="profile-bio">${escapeHTML(therapist.bio)}</p>` : ''}
         <div class="card-actions">
           ${therapist.backend && therapist.acceptingPatients ? `<button class="card-button" type="button" data-action="book-professional" data-professional-id="${escapeHTML(therapist.id)}">View appointment times</button>` : '<button class="card-button secondary" type="button" disabled>Booking unavailable</button>'}
-          ${therapist.phone ? `<a class="card-button secondary" href="tel:${escapeHTML(therapist.phone.replace(/[^\d+]/g, ''))}">Call professional</a>` : ''}
+          ${therapist.phone ? `<a class="card-button secondary" href="tel:${escapeHTML(therapist.phone.replace(/[^\d+]/g, ''))}">Call ${escapeHTML(therapist.phone)}</a>` : ''}
           <button class="card-button secondary" type="button" data-action="back-to-directory">Back to directory</button>
         </div>`;
       therapistProfileDialog.showModal();
@@ -3079,7 +2962,7 @@
       card.innerHTML = `
         <div class="card-head">
           <div class="card-head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M17 8v6M14 11h6" stroke-linecap="round"/></svg></div>
-          <div><strong>Therapists you can explore</strong><span>Profiles and booking availability</span></div>
+          <div><strong>Peer counsellors</strong><span>Profiles and booking availability</span></div>
         </div>
         <div class="card-body">
           <p class="crisis-copy">Here are a few profiles whose listed specialties may be relevant. You remain in control of whom you contact.</p>
@@ -3370,12 +3253,12 @@
       const button = document.getElementById('callAccountButton');
       if (isPermanentAccount()) {
         const professional = accountContext?.role === 'professional';
-        title.textContent = professional ? `Professional: ${supabaseUser.email}` : supabaseUser.email;
-        text.textContent = professional ? 'Booked sessions are ready in your dashboard.' : 'Signed in for peer and therapist scheduling.';
+        title.textContent = professional ? `Peer counsellor: ${supabaseUser.email}` : supabaseUser.email;
+        text.textContent = professional ? 'Booked sessions are ready in your dashboard.' : 'Signed in for peer calls and peer counselling.';
         button.textContent = professional ? 'Booked sessions' : 'Account';
       } else {
         title.textContent = 'Scheduling requires email sign in';
-        text.textContent = 'Sign in to schedule a peer or therapist session.';
+        text.textContent = 'Sign in to schedule a peer call or book a peer counsellor.';
         button.textContent = 'Sign in';
       }
       updateMatchmakingControls();
@@ -3410,7 +3293,7 @@
       accountContext = parseRpcData(data) || { role: 'patient' };
       updateCallAccountStrip();
       const professional = accountContext.role === 'professional';
-      document.getElementById('accountRole').textContent = professional ? 'Professional' : 'Patient';
+      document.getElementById('accountRole').textContent = professional ? 'Peer counsellor' : 'Patient';
       document.getElementById('patientNameSection').hidden = professional;
       document.getElementById('patientDisplayName').value = accountContext.display_name || '';
       setPatientNameSaveState(accountContext.display_name ? 'saved' : 'default');
@@ -3498,22 +3381,25 @@
         .eq('published', true)
         .order('display_name');
       if (error) return;
-      backendProfessionals = (data || []).map(item => ({
-        id: item.id,
-        name: item.display_name,
-        image: item.avatar_url || therapists.find(local => local.name.toLowerCase() === item.display_name.toLowerCase())?.image || '',
-        specialty: item.title,
-        categories: item.specialties || [],
-        experience: '',
-        rating: '',
-        languages: item.languages || [],
-        bio: item.bio || `${item.title} offering scheduled Tuliva sessions.`,
-        availability: item.accepting_patients ? 'Booking available' : 'Not accepting bookings',
-        location: item.location || '',
-        phone: item.phone || '',
-        backend: true,
-        acceptingPatients: item.accepting_patients
-      }));
+      backendProfessionals = (data || []).map(item => {
+        const localProfile = therapists.find(local => local.name.toLowerCase() === item.display_name.toLowerCase());
+        return {
+          id: item.id,
+          name: item.display_name,
+          image: item.avatar_url || localProfile?.image || '',
+          specialty: item.title?.trim() && !/^therapist$/i.test(item.title.trim()) ? item.title : 'Peer counsellor',
+          categories: item.specialties || [],
+          experience: '',
+          rating: '',
+          languages: item.languages || [],
+          bio: item.bio?.trim() || localProfile?.bio || '',
+          availability: item.accepting_patients ? 'Booking available' : 'Not accepting bookings',
+          location: item.location || '',
+          phone: item.phone || '',
+          backend: true,
+          acceptingPatients: item.accepting_patients
+        };
+      });
       renderTherapistDirectory(document.getElementById('therapistFilter').value);
       renderCallTherapists();
     }
@@ -3527,7 +3413,7 @@
     async function openProfessionalBooking(professionalId) {
       if (!isPermanentAccount()) {
         await openAccount();
-        setAuthMessage('Sign in with a verified email to book a professional session.', false);
+        setAuthMessage('Sign in with a verified email to book a peer counsellor.', false);
         return;
       }
       selectedProfessional = backendProfessionals.find(item => item.id === professionalId);
@@ -3546,8 +3432,8 @@
 
     async function loadProfessionalSlots(professionalId) {
       if (patientHasActiveTherapistBooking) {
-        professionalSlotList.innerHTML = '<div class="booking-empty">You already have an upcoming therapist session. Cancel or complete it before booking another.</div>';
-        document.getElementById('professionalBookingMessage').textContent = 'Only one upcoming therapist session is allowed per patient.';
+        professionalSlotList.innerHTML = '<div class="booking-empty">You already have a session with a peer counsellor. Cancel or complete it before booking another.</div>';
+        document.getElementById('professionalBookingMessage').textContent = 'You can book one upcoming peer counselling session at a time.';
         return;
       }
       const from = new Date();
@@ -3573,7 +3459,7 @@
     async function bookProfessionalSlot(slotId) {
       const message = document.getElementById('professionalBookingMessage');
       if (patientHasActiveTherapistBooking) {
-        message.textContent = 'Only one upcoming therapist session is allowed. Cancel or complete the existing session first.';
+        message.textContent = 'You can book one upcoming peer counselling session at a time. Cancel or complete your existing session first.';
         return;
       }
       message.textContent = 'Booking session...';
@@ -3586,11 +3472,11 @@
       const requestId = globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : makeId();
       const { error } = await supabaseClient.rpc('book_appointment', { p_slot_id: slotId, p_request_id: requestId });
       if (error) {
-        message.textContent = error.message;
+        message.textContent = error.message.replace(/\btherapist\b/gi, 'peer counsellor');
         return;
       }
-      message.textContent = 'Session requested. The professional has been notified to accept or decline.';
-      showToast('Therapist session requested successfully');
+      message.textContent = 'Session requested. Your peer counsellor can now accept or decline it.';
+      showToast('Peer counselling session requested');
       patientHasActiveTherapistBooking = true;
       await loadProfessionalSlots(selectedProfessional.id);
       await loadMyAppointments();
@@ -5259,7 +5145,7 @@
       return finishReply(textReply, 'source');
     }
 
-    const TULIVA_SYSTEM_PROMPT = `You are Tuliva, a warm mental wellness support companion. Hold a natural, flowing conversation using the recent message history. Directly acknowledge what the person just said, connect it to relevant details they shared earlier, and vary your language so replies do not feel scripted. Be empathetic, calm, concise, and non-judgmental. Ask no more than one useful follow-up question at a time. If the person wants to vent, listen instead of immediately giving advice. If they request practical help, offer one or two manageable steps. Never diagnose, prescribe treatment, pretend to be a human therapist, or guarantee outcomes. Encourage qualified professional support when appropriate. Use plain text and usually stay under 170 words.`;
+    const TULIVA_SYSTEM_PROMPT = `You are Tuliva, a warm mental wellness support companion. Hold a natural, flowing conversation using the recent message history. Directly acknowledge what the person just said, connect it to relevant details they shared earlier, and vary your language so replies do not feel scripted. Be empathetic, calm, concise, and non-judgmental. Ask no more than one useful follow-up question at a time. If the person wants to vent, listen instead of immediately giving advice. If they request practical help, offer one or two manageable steps. Call the people listed in Tuliva's directory peer counsellors. Never diagnose, prescribe treatment, claim to be a clinician or a human peer counsellor, or guarantee outcomes. Encourage qualified professional support when appropriate. Use plain text and usually stay under 170 words.`;
 
     async function readFreeAIStream(response, onUpdate) {
       const contentType = response.headers.get('content-type') || '';
@@ -5352,7 +5238,7 @@
           grounding: 'Help me feel grounded',
           affirmation: 'Give me a positive affirmation',
           support: 'I want to talk to someone',
-          therapists: 'I need a therapist'
+          therapists: 'I need a peer counsellor'
         };
         appendMessage({ role: 'user', type: 'text', text: labels[type] });
       }
@@ -5364,7 +5250,7 @@
         appendMessage({
           role: 'assistant',
           type: 'therapists',
-          text: 'Therapist recommendations',
+          text: 'Peer counsellor recommendations',
           therapistIds: getDirectoryTherapists().slice(0, 3).map(therapist => therapist.id)
         });
       }
@@ -5414,7 +5300,7 @@
       if (/\b(breath|breathing|4-7-8)\b/i.test(text)) return 'breathing';
       if (/\b(ground|grounding|5-4-3-2-1)\b/i.test(text)) return 'grounding';
       if (/\b(affirmation|positive reminder)\b/i.test(text)) return 'affirmation';
-      if (/\b(i need (?:a )?(?:therapist|psychologist)|refer me (?:to )?(?:a )?(?:therapist|psychologist|counsell?or)|find (?:me )?(?:a )?(?:therapist|psychologist)|recommend (?:me )?(?:a )?(?:therapist|psychologist)|(?:therapist|psychologist) directory)\b/i.test(text)) return 'therapists';
+      if (/^(?:please )?(?:book (?:a )?)?peer counsell?ors?[.!?]?$/i.test(text.trim()) || /\b(?:(?:i need|refer me(?: to)?|(?:find|recommend)(?: me)?) (?:a )?(?:therapist|psychologist|(?:peer )?counsell?or)s?|(?:therapist|psychologist|(?:peer )?counsell?or) directory)\b/i.test(text)) return 'therapists';
       if (requestsHumanSupport(text)) return 'support';
       return null;
     }
@@ -5550,7 +5436,7 @@
     function updateThemeControls() {
       const dark = root.dataset.theme === 'dark';
       document.getElementById('themeButton').setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-      document.querySelector('meta[name="theme-color"]').content = dark ? '#0b1418' : '#f3f7fb';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#211a24' : '#fbf2e7';
     }
 
     function initializeTheme() {
