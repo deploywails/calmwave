@@ -33,6 +33,8 @@
       --rose-soft: #f7e4ea;
       --amber-soft: #f8ead5;
       --sky-soft: #e5eef1;
+      --logo-fill: linear-gradient(140deg, #2769a1, #234574);
+      --logo-ink: #235887;
       --brand-fill: linear-gradient(145deg, #3b5f50, #634677 65%, #873f56);
       --action-fill: linear-gradient(125deg, #604078, #75425f);
       --green-fill: linear-gradient(135deg, #345a4d, #3d6756);
@@ -72,6 +74,7 @@
       --rose-soft: #492e3c;
       --amber-soft: #423228;
       --sky-soft: #283b42;
+      --logo-ink: #9fcaff;
       --brand-fill: linear-gradient(145deg, #3d6758, #6e4c85 65%, #874763);
       --action-fill: linear-gradient(125deg, #704887, #82475f);
       --green-fill: linear-gradient(135deg, #365e50, #426f5b);
@@ -352,7 +355,7 @@
       left: 50%;
       width: 118px;
       height: 118px;
-      color: var(--teal);
+      color: var(--logo-ink);
       transform: translateX(-50%);
       animation: entry-float 4s ease-in-out infinite;
       filter: drop-shadow(0 10px 20px rgba(70, 45, 65, 0.17));
@@ -449,7 +452,7 @@
       height: 44px;
       border-radius: 15px;
       color: #fff;
-      background: var(--brand-fill);
+      background: var(--logo-fill);
       box-shadow: var(--shadow-small);
     }
 
@@ -669,7 +672,7 @@
       height: 40px;
       border-radius: 14px;
       color: #fff;
-      background: var(--brand-fill);
+      background: var(--logo-fill);
       box-shadow: var(--shadow-small);
     }
 
@@ -771,7 +774,7 @@
       font-weight: 850;
     }
 
-    .message-avatar.bot { color: #fff; background: var(--brand-fill); }
+    .message-avatar.bot { color: #fff; background: var(--logo-fill); }
     .message-avatar.bot svg { width: 16px; }
     .message-avatar.user { color: var(--primary); background: var(--purple-soft); }
     .message-content { min-width: 0; max-width: min(78%, 620px); }
