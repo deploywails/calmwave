@@ -1423,9 +1423,14 @@
     .screening-result-summary h3 { margin: 3px 0 0; font-size: clamp(17px, 4vw, 22px); }
     .screening-score { padding: 6px 12px; border-radius: 9px; color: #fff; background: var(--green-fill); font-size: 13px; }
     .screening-score strong { font-size: 23px; }
-    .screening-safety { padding: 12px 14px; border: 1px solid var(--danger-border); border-radius: 11px; background: var(--danger-soft); }
-    .screening-safety strong { display: block; margin-bottom: 4px; color: var(--danger); }
+    .screening-safety { padding: 12px 14px; border: 1px solid var(--danger-border); border-radius: 11px; background: var(--danger-soft); scroll-margin: 8px; }
+    .screening-safety > p > strong { display: block; margin-bottom: 4px; color: var(--danger); }
     .screening-safety .card-button { margin-top: 8px; }
+    .screening-support-lines { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--danger-border); }
+    .screening-support-lines h4 { margin: 0; font-size: 13px; }
+    .screening-support-lines .hotline { border-color: var(--border); }
+    .screening-support-lines .hotline span { font-size: 12px; text-transform: none; }
+    .screening-support-lines .hotline strong { color: var(--primary); }
 
     .profile-content { text-align: center; }
     .profile-content .therapist-photo { width: 82px; height: 82px; }
@@ -2882,13 +2887,17 @@
       return row;
     }
 
-    function hotlineMarkup(danger = false) {
+    function supportLineLinks() {
       return `
         <div class="hotline-grid">
           <a class="hotline" href="tel:1199"><span>Kenya · 24/7 support</span><strong>Call 1199</strong></a>
           <a class="hotline" href="tel:+254768053032"><span>Mindful Hands CBO</span><strong>+254 768 053 032</strong></a>
           <a class="hotline" href="tel:116123"><span>UK &amp; ROI · Samaritans</span><strong>Call 116 123</strong></a>
-        </div>
+        </div>`;
+    }
+
+    function hotlineMarkup(danger = false) {
+      return `${supportLineLinks()}
         <div class="card-actions">
           <button class="card-button ${danger ? 'danger' : ''}" type="button" data-action="open-therapist-directory">Find a peer counsellor</button>
         </div>`;
@@ -4827,7 +4836,12 @@
       const tabs = [...screeningDialog.querySelectorAll('[data-screening-tab]')];
       const frequencies = ['Not at all', 'Several days', 'More than half the days', 'Nearly every day'];
       const safetyText = `<strong tabindex="-1">Support for your safety</strong>You reported thoughts of death or self-harm. Whatever your score, reach out to a qualified health professional or crisis service. If you might act on these thoughts or cannot stay safe, call local emergency services or go to the nearest emergency department now. If possible, ask someone you trust to stay with you. You do not need to finish this check to get help.`;
-      const safetyLink = '<a class="card-button danger" href="tel:999">Kenya emergency services: 999</a>';
+      const safetyLinks = `
+        <a class="card-button danger" href="tel:999">Kenya emergency services: 999</a>
+        <section class="screening-support-lines" aria-label="Tuliva support lines">
+          <h4>Tuliva support lines</h4>
+          ${supportLineLinks()}
+        </section>`;
 
       panels.innerHTML = Object.entries(SCREENING_TOOLS).map(([key, tool]) => `
         <section id="screening-panel-${key}" class="screening-panel" role="tabpanel" aria-labelledby="screening-tab-${key}" ${key === 'gad7' ? 'hidden' : ''}>
@@ -4844,7 +4858,7 @@
                   ${frequencies.map((label, value) => `<label class="screening-option"><input type="radio" name="answer-${index}" value="${value}" required><span>${label}</span></label>`).join('')}
                 </div>
               </fieldset>
-              ${index === tool.safetyItem ? `<aside class="screening-safety" data-screening-safety hidden><p role="alert">${safetyText}</p>${safetyLink}</aside>` : ''}
+              ${index === tool.safetyItem ? `<aside class="screening-safety" data-screening-safety hidden><p role="alert">${safetyText}</p>${safetyLinks}</aside>` : ''}
             `).join('')}
             <div>
               <p class="screening-error" role="alert"></p>
@@ -4855,7 +4869,7 @@
             </div>
           </form>
           <div class="screening-result" hidden>
-            ${tool.safetyItem !== undefined ? `<aside class="screening-safety" data-screening-result-safety hidden><p>${safetyText}</p>${safetyLink}</aside>` : ''}
+            ${tool.safetyItem !== undefined ? `<aside class="screening-safety" data-screening-result-safety hidden><p>${safetyText}</p>${safetyLinks}</aside>` : ''}
             <div class="screening-result-summary">
               <div><p>${tool.name} result</p><h3 tabindex="-1" data-screening-severity></h3></div>
               <div class="screening-score"><strong data-screening-score></strong> out of ${tool.questions.length * 3}</div>
@@ -4910,13 +4924,17 @@
           return /^[0-3]$/.test(value) ? Number(value) : null;
         });
 
-        function refreshAnswers() {
+        function refreshAnswers(bringSafetyIntoView = false) {
           const answers = readAnswers();
           progress.value = answers.filter(answer => answer !== null).length;
           const label = `${progress.value} of ${tool.questions.length} answered`;
           if (count.textContent !== label) count.textContent = label;
           error.textContent = '';
-          if (safety) safety.hidden = !(answers[tool.safetyItem] > 0);
+          if (safety) {
+            const reveal = safety.hidden && answers[tool.safetyItem] > 0;
+            safety.hidden = !(answers[tool.safetyItem] > 0);
+            if (bringSafetyIntoView && reveal) safety.scrollIntoView({ block: 'start' });
+          }
         }
 
         function showAnswers(clear, focus) {
@@ -4929,7 +4947,7 @@
           if (focus) form.querySelector('input').focus();
         }
 
-        form.addEventListener('change', refreshAnswers);
+        form.addEventListener('change', () => refreshAnswers(true));
         form.addEventListener('reset', () => queueMicrotask(refreshAnswers));
         form.addEventListener('submit', event => {
           event.preventDefault();
