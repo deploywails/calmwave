@@ -2823,6 +2823,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Automatic Screening
           </button>
+          <button class="welcome-tool" type="button" data-action="open-call-center" aria-haspopup="dialog" aria-controls="peerCallDialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3" stroke-linejoin="round"/></svg>
+            Calls
+          </button>
         </div>`;
       bubble.querySelector('p').textContent = message.text;
       content.appendChild(bubble);
@@ -5951,6 +5955,10 @@
 
       const actionButton = event.target.closest('[data-action]');
       if (!actionButton) return;
+      if (actionButton.dataset.action === 'open-call-center') {
+        openPeerCallCenter();
+        return;
+      }
       const card = actionButton.closest('.interactive-card');
       if (actionButton.dataset.action === 'open-therapist-directory') openTherapistDirectory();
       if (actionButton.dataset.action === 'view-therapist') openTherapistProfile(actionButton.dataset.therapistId);
